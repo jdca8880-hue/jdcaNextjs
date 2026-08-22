@@ -4,7 +4,7 @@ import React from 'react';
 
 export const FeatureSection: React.FC = () => {
   return (
-    <section id="features" className="py-32 px-6 bg-neutral-950 text-white border-t border-neutral-900">
+    <section id="features" className="py-32 px-6 bg-neutral-950 text-slate-900 border-t border-neutral-900">
       <div className="max-w-5xl mx-auto space-y-16">
         <div className="text-center space-y-4">
           <h2 className="text-4xl md:text-6xl font-bold tracking-tight">
@@ -16,7 +16,7 @@ export const FeatureSection: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="p-8 rounded-3xl bg-neutral-900/50 border border-white/5 space-y-4">
+          <div className="p-8 rounded-3xl bg-neutral-900/50 border border-slate-200 space-y-4">
             <div className="w-12 h-12 rounded-2xl bg-blue-500/10 flex items-center justify-center text-blue-400 font-mono text-xl">
               01
             </div>
@@ -26,7 +26,7 @@ export const FeatureSection: React.FC = () => {
             </p>
           </div>
 
-          <div className="p-8 rounded-3xl bg-neutral-900/50 border border-white/5 space-y-4">
+          <div className="p-8 rounded-3xl bg-neutral-900/50 border border-slate-200 space-y-4">
             <div className="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center text-purple-400 font-mono text-xl">
               02
             </div>
@@ -36,8 +36,8 @@ export const FeatureSection: React.FC = () => {
             </p>
           </div>
 
-          <div className="p-8 rounded-3xl bg-neutral-900/50 border border-white/5 space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 font-mono text-xl">
+          <div className="p-8 rounded-3xl bg-neutral-900/50 border border-slate-200 space-y-4">
+            <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-[#DF301C] font-mono text-xl">
               03
             </div>
             <h3 className="text-xl font-semibold">Production Architecture</h3>

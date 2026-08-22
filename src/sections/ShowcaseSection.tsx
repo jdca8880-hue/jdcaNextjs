@@ -94,20 +94,20 @@ export const ShowcaseSection: React.FC = () => {
           
           {/* Main Hero Typography */}
           <div className="hero-content hero-parallax absolute flex flex-col items-center justify-center space-y-5 text-center max-w-4xl z-20">
-            <span className="text-[10px] md:text-xs font-semibold tracking-[0.3em] uppercase text-emerald-400">
+            <span className="text-[10px] md:text-xs font-semibold tracking-[0.3em] uppercase text-[#DF301C]">
               Jabalpur Division<br/>Cricket Association
             </span>
-            <h1 className="text-5xl md:text-8xl font-bold tracking-tighter text-white drop-shadow-2xl">
+            <h1 className="text-5xl md:text-8xl font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-[#cc5500] via-slate-300 to-[#0f6015] drop-shadow-2xl shadow-black pb-2">
               Where Cricket Meets Opportunity
             </h1>
-            <p className="text-lg md:text-xl text-neutral-300 font-medium max-w-2xl mx-auto drop-shadow-xl opacity-90">
+            <p className="text-lg md:text-xl text-neutral-200 font-medium max-w-2xl mx-auto drop-shadow-xl opacity-90 shadow-black">
               Building a stronger cricketing community across Jabalpur Division through competition, development and opportunity.
             </p>
             <div className="pt-6 flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-4">
-              <button className="pointer-events-auto px-8 py-3 rounded bg-emerald-600 border border-emerald-500 text-white text-sm font-bold hover:bg-emerald-500 transition-all duration-300 shadow-2xl">
+              <button className="pointer-events-auto px-8 py-3 rounded bg-emerald-600 border border-emerald-500 text-slate-900 text-sm font-bold hover:bg-emerald-500 transition-all duration-300 shadow-2xl">
                 Explore JDCA
               </button>
-              <button className="pointer-events-auto px-8 py-3 rounded bg-white/10 backdrop-blur-lg border border-white/20 text-white text-sm font-bold hover:bg-white/20 transition-all duration-300 shadow-2xl">
+              <button className="pointer-events-auto px-8 py-3 rounded bg-white/10 backdrop-blur-lg border border-slate-200 text-slate-900 text-sm font-bold hover:bg-white/20 transition-all duration-300 shadow-2xl">
                 Fixtures & Results
               </button>
             </div>
@@ -120,42 +120,41 @@ export const ShowcaseSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Scroll-Linked Text Moments */}
           <div id="moment-1" className="moment-1 absolute flex flex-col items-center text-center opacity-0 max-w-3xl z-20">
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-white drop-shadow-2xl">
+            <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#cc5500] via-slate-300 to-[#0f6015] drop-shadow-2xl shadow-black pb-2">
               A Heritage of Excellence
             </h2>
-            <p className="mt-4 text-lg md:text-xl text-neutral-300 font-medium drop-shadow-lg">Established in 1956. Producing champions for generations.</p>
+            <p className="mt-4 text-lg md:text-xl text-neutral-200 font-medium drop-shadow-lg shadow-black">Established in 1956. Producing champions for generations.</p>
           </div>
 
           <div id="moment-2" className="moment-2 absolute flex flex-col items-center text-center opacity-0 max-w-3xl z-20">
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-white drop-shadow-2xl">
+            <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#cc5500] via-slate-300 to-[#0f6015] drop-shadow-2xl shadow-black pb-2">
               Grassroots to Glory
             </h2>
-            <p className="mt-4 text-lg md:text-xl text-neutral-300 font-medium drop-shadow-lg">Fostering talent across all 8 districts of the division.</p>
+            <p className="mt-4 text-lg md:text-xl text-neutral-200 font-medium drop-shadow-lg shadow-black">Fostering talent across all 8 districts of the division.</p>
           </div>
 
           <div id="moment-3" className="moment-3 absolute flex flex-col items-center text-center opacity-0 max-w-3xl z-20">
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-white drop-shadow-2xl">
+            <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#cc5500] via-slate-300 to-[#0f6015] drop-shadow-2xl shadow-black pb-2">
               The Spirit of the Game
             </h2>
-            <p className="mt-4 text-lg md:text-xl text-neutral-300 font-medium drop-shadow-lg">Committed to fair play, development, and professional standards.</p>
+            <p className="mt-4 text-lg md:text-xl text-neutral-200 font-medium drop-shadow-lg shadow-black">Committed to fair play, development, and professional standards.</p>
           </div>
 
           {/* Premium Glassmorphism Metadata Panel */}
-          <div className="glass-panel absolute bottom-8 left-8 pointer-events-auto opacity-0 hidden md:flex flex-col p-6 rounded border-l-4 border-emerald-500 bg-slate-900/60 backdrop-blur-md shadow-2xl max-w-xs space-y-4 z-30">
+          <div className="glass-panel absolute bottom-8 left-8 pointer-events-auto opacity-0 hidden md:flex flex-col p-6 rounded border-l-4 border-emerald-500 bg-transparent/60 backdrop-blur-md shadow-2xl max-w-xs space-y-4 z-30">
             <div className="flex items-center space-x-2">
               <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <span className="text-[10px] font-bold text-neutral-300 uppercase tracking-widest">Season 2026/27</span>
             </div>
-            <h3 className="text-white text-base font-bold tracking-tight">Divisional Registration</h3>
-            <div className="flex justify-between text-sm text-neutral-400 font-medium border-t border-white/10 pt-3">
+            <h3 className="text-slate-900 text-base font-bold tracking-tight">Divisional Registration</h3>
+            <div className="flex justify-between text-sm text-neutral-400 font-medium border-t border-slate-200 pt-3">
               <span>Status</span>
-              <span className="text-emerald-400">Open</span>
+              <span className="text-[#DF301C]">Open</span>
             </div>
-            <div className="flex justify-between text-sm text-neutral-400 font-medium border-t border-white/10 pt-2">
+            <div className="flex justify-between text-sm text-neutral-400 font-medium border-t border-slate-200 pt-2">
               <span>Deadline</span>
-              <span className="text-white">Oct 15, 2026</span>
+              <span className="text-slate-900">Oct 15, 2026</span>
             </div>
           </div>
           

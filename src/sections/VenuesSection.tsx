@@ -9,17 +9,17 @@ export const VenuesSection: React.FC = () => {
   ];
 
   return (
-    <section id="venues" className="w-full py-24 bg-slate-950 border-b border-white/10">
+    <section id="venues" className="w-full py-24 bg-transparent border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-6">
         <div className="mb-12 text-center">
-          <h2 className="text-sm font-bold tracking-[0.2em] uppercase text-emerald-400 mb-4">Our Grounds</h2>
-          <h3 className="text-4xl md:text-5xl font-bold text-white tracking-tight">Venues</h3>
+          <h2 className="text-sm font-bold tracking-[0.2em] uppercase text-[#DF301C] mb-4">Our Grounds</h2>
+          <h3 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight">Venues</h3>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {venues.map((v, idx) => (
-            <div key={idx} className="group bg-slate-900 p-6 rounded border border-white/5 hover:border-emerald-500/50 transition-all duration-300 shadow-lg">
-              <h4 className="text-lg font-bold text-white mb-2">{v.name}</h4>
-              <p className="text-sm text-slate-400 mb-1">{v.location}</p>
+            <div key={idx} className="group bg-transparent p-6 rounded border border-slate-200 hover:border-emerald-500/50 transition-all duration-300 shadow-lg">
+              <h4 className="text-lg font-bold text-slate-900 mb-2">{v.name}</h4>
+              <p className="text-sm text-slate-600 mb-1">{v.location}</p>
               <p className="text-xs text-slate-500">Capacity: {v.capacity.toLocaleString()} spectators</p>
             </div>
           ))}

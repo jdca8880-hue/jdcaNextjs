@@ -32,7 +32,7 @@ export const Navbar: React.FC = () => {
         className={cn(
           "fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b",
           isScrolled 
-            ? "bg-slate-950/90 backdrop-blur-md border-white/10 py-3 shadow-lg" 
+            ? "bg-black/80 backdrop-blur-md border-white/10 py-3 shadow-lg" 
             : "bg-transparent border-transparent py-5"
         )}
       >
@@ -40,7 +40,7 @@ export const Navbar: React.FC = () => {
           {/* Logo / Wordmark */}
           <div className="flex flex-col">
             <span className="font-bold text-xl tracking-tight text-white leading-none">JDCA</span>
-            <span className="text-[10px] font-medium tracking-widest text-emerald-400 uppercase mt-1 hidden sm:block">
+            <span className="text-[10px] font-medium tracking-widest text-white/80 uppercase mt-1 hidden sm:block">
               Jabalpur Division
             </span>
           </div>
@@ -60,12 +60,12 @@ export const Navbar: React.FC = () => {
 
           {/* Right side CTA */}
           <div className="hidden md:flex items-center space-x-4">
-            <a href="#fixtures" className="text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition-colors">
+            <a href="#fixtures" className="text-sm font-semibold text-white/90 hover:text-white transition-colors">
               Fixtures & Results
             </a>
             <a 
               href="#contact" 
-              className="px-5 py-2 text-sm font-medium bg-white text-slate-900 rounded hover:bg-slate-200 transition-colors"
+              className="px-5 py-2 text-sm font-medium bg-white text-black rounded hover:bg-slate-200 transition-colors shadow-[0_0_15px_rgba(255,255,255,0.2)]"
             >
               Contact
             </a>
@@ -90,13 +90,13 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Menu Overlay */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-slate-950 pt-24 px-6 lg:hidden">
+        <div className="fixed inset-0 z-40 bg-black/95 backdrop-blur-md pt-24 px-6 lg:hidden">
           <nav className="flex flex-col space-y-6">
             {navLinks.map((link) => (
               <a 
                 key={link.name} 
                 href={link.href}
-                className="text-2xl font-bold text-white"
+                className="text-2xl font-bold text-white hover:text-white/70"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 {link.name}
@@ -105,14 +105,14 @@ export const Navbar: React.FC = () => {
             <div className="pt-6 border-t border-white/10 flex flex-col space-y-4">
               <a 
                 href="#fixtures" 
-                className="text-xl font-bold text-emerald-400"
+                className="text-xl font-bold text-white/90 hover:text-white"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 Fixtures & Results
               </a>
               <a 
                 href="#contact" 
-                className="text-xl font-bold text-white"
+                className="text-xl font-bold text-white hover:text-white/70"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 Contact

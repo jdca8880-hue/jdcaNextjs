@@ -14,20 +14,22 @@ import { CtaSection } from '@/sections/CtaSection';
 
 export default function Home() {
   return (
-    <>
-      <ShowcaseSection />
-      <JdcaIntroSection />
-      <CricketLevelsSection />
-      <TournamentsSection />
-      <FixturesSection />
-      <PlayersSection />
-      <OfficialsSection />
-      <GallerySection />
-      <VenuesSection />
-      <InformationSection />
-      <NewsSection />
-      <StorySection />
-      <CtaSection />
-    </>
+    <main className="relative min-h-screen w-full bg-[#FBE8CE] text-slate-900">
+      <div className="relative z-0">
+        <ShowcaseSection />
+        <JdcaIntroSection />
+        <CricketLevelsSection />
+        <TournamentsSection />
+        <FixturesSection />
+        <OfficialsSection />
+        <PlayersSection />
+        <GallerySection />
+        <VenuesSection />
+        <InformationSection />
+        <NewsSection />
+        <StorySection />
+        <CtaSection />
+      </div>
+    </main>
   );
 }

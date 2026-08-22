@@ -1,7 +1,5 @@
 'use client';
 
-import React from 'react';
-
 export const Footer: React.FC = () => {
   return (
     <footer className="w-full bg-slate-950 border-t border-white/10 text-slate-400 pt-20 pb-10">
@@ -10,25 +8,25 @@ export const Footer: React.FC = () => {
           {/* Brand & Desc */}
           <div className="lg:col-span-2">
             <h2 className="text-2xl font-bold text-white mb-1">JDCA</h2>
-            <h3 className="text-sm font-semibold text-emerald-400 uppercase tracking-widest mb-6">
+            <h3 className="text-sm font-semibold text-[#DF301C] uppercase tracking-widest mb-6">
               Jabalpur Division Cricket Association
             </h3>
             <p className="text-sm leading-relaxed max-w-sm mb-8">
               The official digital presence of Jabalpur Division Cricket Association. Dedicated to developing and promoting cricket across the Jabalpur Division.
             </p>
-            {/* Social Icons Placeholder */}
+            {/* Social Icons */}
             <div className="flex space-x-4">
-              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-emerald-500 hover:text-white transition-colors" aria-label="Facebook">
-                <span className="text-xs font-bold">FB</span>
+              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-[#DF301C] hover:text-white transition-all hover:scale-110 shadow-lg" aria-label="Facebook">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-emerald-500 hover:text-white transition-colors" aria-label="Instagram">
-                <span className="text-xs font-bold">IG</span>
+              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-[#DF301C] hover:text-white transition-all hover:scale-110 shadow-lg" aria-label="Instagram">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-emerald-500 hover:text-white transition-colors" aria-label="YouTube">
-                <span className="text-xs font-bold">YT</span>
+              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-[#DF301C] hover:text-white transition-all hover:scale-110 shadow-lg" aria-label="YouTube">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-emerald-500 hover:text-white transition-colors" aria-label="X (Twitter)">
-                <span className="text-xs font-bold">X</span>
+              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-[#DF301C] hover:text-white transition-all hover:scale-110 shadow-lg" aria-label="X (Twitter)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
               </a>
             </div>
           </div>
@@ -37,14 +35,14 @@ export const Footer: React.FC = () => {
           <div>
             <h4 className="text-white font-bold mb-6">Explore</h4>
             <ul className="space-y-3 text-sm">
-              <li><a href="#" className="hover:text-emerald-400 transition-colors">Home</a></li>
-              <li><a href="#about" className="hover:text-emerald-400 transition-colors">About</a></li>
-              <li><a href="#cricket" className="hover:text-emerald-400 transition-colors">Cricket</a></li>
-              <li><a href="#tournaments" className="hover:text-emerald-400 transition-colors">Tournaments</a></li>
-              <li><a href="#players" className="hover:text-emerald-400 transition-colors">Players</a></li>
-              <li><a href="#officials" className="hover:text-emerald-400 transition-colors">Officials</a></li>
-              <li><a href="#venues" className="hover:text-emerald-400 transition-colors">Venues</a></li>
-              <li><a href="#news" className="hover:text-emerald-400 transition-colors">News</a></li>
+              <li><a href="#" className="hover:text-[#DF301C] transition-colors">Home</a></li>
+              <li><a href="#about" className="hover:text-[#DF301C] transition-colors">About</a></li>
+              <li><a href="#cricket" className="hover:text-[#DF301C] transition-colors">Cricket</a></li>
+              <li><a href="#tournaments" className="hover:text-[#DF301C] transition-colors">Tournaments</a></li>
+              <li><a href="#players" className="hover:text-[#DF301C] transition-colors">Players</a></li>
+              <li><a href="#officials" className="hover:text-[#DF301C] transition-colors">Officials</a></li>
+              <li><a href="#venues" className="hover:text-[#DF301C] transition-colors">Venues</a></li>
+              <li><a href="#news" className="hover:text-[#DF301C] transition-colors">News</a></li>
             </ul>
           </div>
 
@@ -52,10 +50,10 @@ export const Footer: React.FC = () => {
           <div>
             <h4 className="text-white font-bold mb-6">Match Center</h4>
             <ul className="space-y-3 text-sm">
-              <li><a href="#fixtures" className="hover:text-emerald-400 transition-colors">Fixtures</a></li>
-              <li><a href="#results" className="hover:text-emerald-400 transition-colors">Results</a></li>
-              <li><a href="#live" className="hover:text-emerald-400 transition-colors">Live Scores</a></li>
-              <li><a href="#tournaments" className="hover:text-emerald-400 transition-colors">Tournaments</a></li>
+              <li><a href="#fixtures" className="hover:text-[#DF301C] transition-colors">Fixtures</a></li>
+              <li><a href="#results" className="hover:text-[#DF301C] transition-colors">Results</a></li>
+              <li><a href="#live" className="hover:text-[#DF301C] transition-colors">Live Scores</a></li>
+              <li><a href="#tournaments" className="hover:text-[#DF301C] transition-colors">Tournaments</a></li>
             </ul>
           </div>
 
@@ -69,11 +67,11 @@ export const Footer: React.FC = () => {
               </li>
               <li className="flex flex-col">
                 <span className="text-xs uppercase text-slate-500 mb-1">Email</span>
-                <a href="mailto:contact@jdca.example.com" className="hover:text-emerald-400 transition-colors">contact@jdca.example.com</a>
+                <a href="mailto:contact@jdca.example.com" className="hover:text-[#DF301C] transition-colors">contact@jdca.example.com</a>
               </li>
               <li className="flex flex-col">
                 <span className="text-xs uppercase text-slate-500 mb-1">Phone</span>
-                <a href="tel:+910000000000" className="hover:text-emerald-400 transition-colors">+91 0000 000000</a>
+                <a href="tel:+910000000000" className="hover:text-[#DF301C] transition-colors">+91 0000 000000</a>
               </li>
             </ul>
           </div>
