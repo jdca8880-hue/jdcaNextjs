@@ -4,61 +4,39 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { AnimatedButton } from '@/components/ui/AnimatedButton';
 
-const TOURNAMENTS = [
-  {
-    id: 'all',
-    name: 'All Matches',
-    matches: [
-      { id: 1, date: '14 Nov 2026', time: '09:30 IST', venue: 'Wright Town Stadium', team1: 'Jabalpur City XI', team2: 'Katni District', status: 'Upcoming', result: '-', tournament: 'Senior Divisional' },
-      { id: 4, date: '20 Nov 2026', time: '14:00 IST', venue: 'Wright Town Stadium', team1: 'Jabalpur Queens', team2: 'Narsinghpur Royals', status: 'Live', result: 'JBP needs 42 in 30 balls', tournament: 'Women’s T20 League' },
-      { id: 6, date: '11 Nov 2026', time: '09:00 IST', venue: 'Railway Stadium', team1: 'Mandla District U19', team2: 'Seoni District U19', status: 'Completed', result: 'Mandla won by 4 wkts', tournament: 'Under-19 Inter-District' },
-    ]
-  },
-  {
-    id: 'senior',
-    name: 'Senior',
-    matches: [
-      { id: 1, date: '14 Nov 2026', time: '09:30 IST', venue: 'Wright Town Stadium', team1: 'Jabalpur City XI', team2: 'Katni District', status: 'Upcoming', result: '-', tournament: 'Senior Divisional' },
-      { id: 2, date: '15 Nov 2026', time: '09:30 IST', venue: 'Railway Stadium', team1: 'Seoni District', team2: 'Mandla District', status: 'Upcoming', result: '-', tournament: 'Senior Divisional' },
-      { id: 3, date: '10 Nov 2026', time: '09:30 IST', venue: 'Wright Town Stadium', team1: 'Jabalpur City XI', team2: 'Narsinghpur', status: 'Completed', result: 'Jabalpur won by 8 wkts', tournament: 'Senior Divisional' },
-    ]
-  },
-  {
-    id: 'junior',
-    name: 'Junior',
-    matches: [
-      { id: 6, date: '11 Nov 2026', time: '09:00 IST', venue: 'Railway Stadium', team1: 'Mandla District U19', team2: 'Seoni District U19', status: 'Completed', result: 'Mandla won by 4 wkts', tournament: 'Under-19 Inter-District' },
-      { id: 7, date: '12 Nov 2026', time: '09:00 IST', venue: 'Wright Town Stadium', team1: 'Jabalpur U19', team2: 'Katni U19', status: 'Completed', result: 'Match Drawn', tournament: 'Under-19 Inter-District' },
-    ]
-  },
-  {
-    id: 'womens',
-    name: 'Women\'s',
-    matches: [
-      { id: 4, date: '20 Nov 2026', time: '14:00 IST', venue: 'Wright Town Stadium', team1: 'Jabalpur Queens', team2: 'Narsinghpur Royals', status: 'Live', result: 'JBP needs 42 in 30 balls', tournament: 'Women’s T20 League' },
-      { id: 5, date: '21 Nov 2026', time: '14:00 IST', venue: 'Railway Stadium', team1: 'Katni Strikers', team2: 'Mandla Stars', status: 'Upcoming', result: '-', tournament: 'Women’s T20 League' },
-    ]
-  },
-  {
-    id: 'club',
-    name: 'Club',
-    matches: [
-      { id: 8, date: '01 Dec 2026', time: '09:30 IST', venue: 'Wright Town Stadium', team1: 'Tech Titans', team2: 'Finance Kings', status: 'Upcoming', result: '-', tournament: 'N.M. Patel Trophy' },
-    ]
-  },
-  {
-    id: 't20',
-    name: 'T20',
-    matches: [
-      { id: 9, date: '05 Dec 2026', time: '18:00 IST', venue: 'Wright Town Stadium', team1: 'Jabalpur Kings', team2: 'Katni Royals', status: 'Upcoming', result: '-', tournament: 'Late Raju Dubey T20' },
-    ]
-  }
-];
+interface Fixture {
+  _id?: string;
+  tournament: string;
+  tournamentCategory?: string;
+  team1: string;
+  team2: string;
+  date: string;
+  time?: string;
+  venue: string;
+  status: string;
+  result?: string;
+}
 
-export const FixturesSection: React.FC = () => {
-  const [activeTournament, setActiveTournament] = useState(TOURNAMENTS[0].id);
+interface FixturesSectionProps {
+  fixtures?: Fixture[];
+}
 
-  const currentTournament = TOURNAMENTS.find(t => t.id === activeTournament) || TOURNAMENTS[0];
+export const FixturesSection: React.FC<FixturesSectionProps> = ({ fixtures: sanityFixtures = [] }) => {
+  // If no sanity fixtures, we could fallback, but let's just use what's provided
+  
+  // Extract unique tournaments for filters
+  const uniqueTournaments = Array.from(new Set(sanityFixtures.map(f => f.tournament))).sort();
+  
+  const filterTabs = [
+    { id: 'all', name: 'All Matches' },
+    ...uniqueTournaments.map(t => ({ id: t, name: t }))
+  ];
+  
+  const [activeTournament, setActiveTournament] = useState('all');
+
+  const filteredFixtures = activeTournament === 'all' 
+    ? sanityFixtures 
+    : sanityFixtures.filter(f => f.tournament === activeTournament);
 
   return (
     <section id="fixtures" className="w-full py-24 md:py-32 relative bg-slate-950 overflow-hidden border-t border-slate-800">
@@ -100,17 +78,17 @@ export const FixturesSection: React.FC = () => {
 
         {/* Tournament Filters */}
         <div className="flex flex-wrap justify-center gap-3 mb-12">
-          {TOURNAMENTS.map((tournament) => (
+          {filterTabs.map((tab) => (
             <button
-              key={tournament.id}
-              onClick={() => setActiveTournament(tournament.id)}
+              key={tab.id}
+              onClick={() => setActiveTournament(tab.id)}
               className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 ${
-                activeTournament === tournament.id 
+                activeTournament === tab.id 
                 ? 'bg-orange-500 text-white shadow-lg shadow-orange-500/30' 
                 : 'bg-slate-900/80 text-slate-400 hover:bg-slate-800 hover:text-white backdrop-blur-md border border-slate-800'
               }`}
             >
-              {tournament.name}
+              {tab.name}
             </button>
           ))}
         </div>
@@ -138,41 +116,49 @@ export const FixturesSection: React.FC = () => {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-800/50">
-                  {currentTournament.matches.map((match) => (
-                    <tr key={match.id} className="hover:bg-slate-800/30 transition-colors group">
-                      <td className="p-6">
-                        <span className="text-[10px] font-bold uppercase tracking-widest text-orange-400 bg-orange-500/10 px-3 py-1 rounded-full border border-orange-500/20">
-                          {match.tournament}
-                        </span>
-                      </td>
-                      <td className="p-6">
-                        <div className="font-bold text-white whitespace-nowrap">{match.date}</div>
-                        <div className="text-sm text-slate-400">{match.time}</div>
-                      </td>
-                      <td className="p-6">
-                        <div className="flex flex-col gap-1">
-                          <span className="font-bold text-slate-200">{match.team1}</span>
-                          <span className="text-xs font-black text-slate-600 italic">VS</span>
-                          <span className="font-bold text-slate-200">{match.team2}</span>
-                        </div>
-                      </td>
-                      <td className="p-6 text-sm text-slate-300">
-                        {match.venue}
-                      </td>
-                      <td className="p-6 text-center">
-                        <span className={`inline-flex items-center justify-center px-3 py-1 text-[10px] uppercase font-bold tracking-widest rounded-full ${
-                          match.status === 'Live' ? 'bg-red-500/20 text-red-400 border border-red-500/30 animate-pulse' :
-                          match.status === 'Completed' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' :
-                          'bg-slate-800 text-slate-400 border border-slate-700'
-                        }`}>
-                          {match.status}
-                        </span>
-                      </td>
-                      <td className="p-6 text-right font-medium text-sm text-slate-300">
-                        {match.result}
+                  {filteredFixtures.length === 0 ? (
+                    <tr>
+                      <td colSpan={6} className="p-12 text-center text-slate-400 font-medium">
+                        No matches found for this tournament.
                       </td>
                     </tr>
-                  ))}
+                  ) : (
+                    filteredFixtures.map((match, idx) => (
+                      <tr key={match._id || idx} className="hover:bg-slate-800/30 transition-colors group">
+                        <td className="p-6">
+                          <span className="text-[10px] font-bold uppercase tracking-widest text-orange-400 bg-orange-500/10 px-3 py-1 rounded-full border border-orange-500/20">
+                            {match.tournament}
+                          </span>
+                        </td>
+                        <td className="p-6">
+                          <div className="font-bold text-white whitespace-nowrap">{match.date}</div>
+                          {match.time && <div className="text-sm text-slate-400">{match.time}</div>}
+                        </td>
+                        <td className="p-6">
+                          <div className="flex flex-col gap-1">
+                            <span className="font-bold text-slate-200">{match.team1}</span>
+                            <span className="text-xs font-black text-slate-600 italic">VS</span>
+                            <span className="font-bold text-slate-200">{match.team2}</span>
+                          </div>
+                        </td>
+                        <td className="p-6 text-sm text-slate-300">
+                          {match.venue}
+                        </td>
+                        <td className="p-6 text-center">
+                          <span className={`inline-flex items-center justify-center px-3 py-1 text-[10px] uppercase font-bold tracking-widest rounded-full ${
+                            match.status === 'Live' ? 'bg-red-500/20 text-red-400 border border-red-500/30 animate-pulse' :
+                            match.status === 'Completed' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' :
+                            'bg-slate-800 text-slate-400 border border-slate-700'
+                          }`}>
+                            {match.status}
+                          </span>
+                        </td>
+                        <td className="p-6 text-right font-medium text-sm text-slate-300">
+                          {match.result || '-'}
+                        </td>
+                      </tr>
+                    ))
+                  )}
                 </tbody>
               </table>
             </motion.div>

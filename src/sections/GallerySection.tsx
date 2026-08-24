@@ -4,15 +4,28 @@ import React, { useRef, useEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { cn } from '@/utilities/cn';
+import { useGSAPContext } from '@/hooks/useGSAPContext';
 
-export const GallerySection: React.FC = () => {
+interface GalleryImage {
+  _id: string;
+  title?: string;
+  date?: string;
+  description?: string;
+  imageUrl?: string;
+}
+
+interface GallerySectionProps {
+  images?: GalleryImage[];
+}
+
+export const GallerySection: React.FC<GallerySectionProps> = ({ images: sanityImages = [] }) => {
   const containerRef = useRef<HTMLElement>(null);
   const column1Ref = useRef<HTMLDivElement>(null);
   const column2Ref = useRef<HTMLDivElement>(null);
   const column3Ref = useRef<HTMLDivElement>(null);
 
-  // Curated images for the parallax grid
-  const images = [
+  // Curated images for the parallax grid (fallback to hardcoded if no sanity data)
+  const defaultImages = [
     'https://images.pexels.com/photos/3628912/pexels-photo-3628912.jpeg?auto=compress&cs=tinysrgb&w=600',
     'https://images.pexels.com/photos/3643039/pexels-photo-3643039.jpeg?auto=compress&cs=tinysrgb&w=600',
     'https://images.pexels.com/photos/11038234/pexels-photo-11038234.jpeg?auto=compress&cs=tinysrgb&w=600',
@@ -27,14 +40,16 @@ export const GallerySection: React.FC = () => {
     'https://images.pexels.com/photos/3382431/pexels-photo-3382431.jpeg?auto=compress&cs=tinysrgb&w=600',
   ];
 
-  // Distribute images into 3 columns
-  const col1 = images.slice(0, 4);
-  const col2 = images.slice(4, 8);
-  const col3 = images.slice(8, 12);
+  const imageUrls = sanityImages.length > 0 
+    ? sanityImages.map(img => img.imageUrl || defaultImages[0])
+    : defaultImages;
 
-  useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-    
+  // Distribute images into 3 columns
+  const col1 = imageUrls.slice(0, Math.ceil(imageUrls.length / 3));
+  const col2 = imageUrls.slice(Math.ceil(imageUrls.length / 3), Math.ceil((imageUrls.length / 3) * 2));
+  const col3 = imageUrls.slice(Math.ceil((imageUrls.length / 3) * 2));
+
+  useGSAPContext(() => {
     // Parallax scrolling for columns
     const tl = gsap.timeline({
       scrollTrigger: {
@@ -57,9 +72,9 @@ export const GallerySection: React.FC = () => {
       ease: 'none',
     }, 0);
 
-  }, []);
+  }, containerRef);
 
-  const renderColumn = (ref: React.RefObject<HTMLDivElement>, imgs: string[], className?: string) => (
+  const renderColumn = (ref: React.RefObject<HTMLDivElement | null>, imgs: string[], className?: string) => (
     <div ref={ref} className={cn("flex flex-col gap-6 w-full relative", className)}>
       {imgs.map((src, idx) => (
         <div key={idx} className="relative w-full overflow-hidden rounded-2xl group border border-slate-200 shadow-xl" style={{ aspectRatio: idx % 2 === 0 ? '3/4' : '4/3' }}>
@@ -80,7 +95,7 @@ export const GallerySection: React.FC = () => {
     <section ref={containerRef} id="gallery" className="w-full py-24 md:py-32 bg-transparent overflow-hidden border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-6 relative z-20 mb-16">
         <h2 className="text-sm font-bold tracking-[0.2em] uppercase text-slate-500 mb-4 text-center">Visual Journey</h2>
-        <h3 className="text-4xl md:text-6xl font-black tracking-tight text-slate-900 text-center">Latest Moments</h3>
+        <h3 className="text-[6rem] md:text-6xl font-black font-poppins tracking-tight text-slate-900 text-center">Latest Moments</h3>
       </div>
       
       <div className="max-w-[1400px] mx-auto px-4 md:px-8 h-[800px] overflow-hidden relative">

@@ -1,20 +1,33 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import gsap from 'gsap';
 import { useGSAPContext } from '@/hooks/useGSAPContext';
 
-export const OfficialsSection: React.FC = () => {
+import { Skeleton } from '@/components/Skeleton';
+
+interface Official {
+  _id?: string;
+  name: string;
+  role: string;
+  quote?: string;
+  imageUrl?: string;
+}
+
+interface OfficialsSectionProps {
+  officials?: Official[];
+}
+
+export const OfficialsSection: React.FC<OfficialsSectionProps> = ({ officials: sanityOfficials = [] }) => {
   const containerRef = useRef<HTMLElement>(null);
   const [activeIndex, setActiveIndex] = useState(2); // Start near the middle
-  
-  const officials = [
-    { name: 'John Doe', designation: 'President', role: 'Oversight', image: 'https://images.pexels.com/photos/1553572/pexels-photo-1553572.jpeg?auto=compress&cs=tinysrgb&w=400' },
-    { name: 'Jane Smith', designation: 'Secretary', role: 'Administration', image: 'https://images.pexels.com/photos/1841320/pexels-photo-1841320.jpeg?auto=compress&cs=tinysrgb&w=400' },
-    { name: 'Rahul Kumar', designation: 'Match Official', role: 'Umpire', image: 'https://images.pexels.com/photos/3382431/pexels-photo-3382431.jpeg?auto=compress&cs=tinysrgb&w=400' },
-    { name: 'Anita Patel', designation: 'Coach', role: 'Player Development', image: 'https://images.pexels.com/photos/1481191/pexels-photo-1481191.jpeg?auto=compress&cs=tinysrgb&w=400' },
-    { name: 'Michael Chen', designation: 'Treasurer', role: 'Finance', image: 'https://images.pexels.com/photos/1633512/pexels-photo-1633512.jpeg?auto=compress&cs=tinysrgb&w=400' },
-  ];
+  const officials = sanityOfficials;
+  const isLoading = officials.length === 0;
+
+  // Simulate loading state only if no data is provided (e.g., initial load before props arrive)
+  useEffect(() => {
+    // If we have officials, no need to simulate loading
+  }, [officials]);
 
   useGSAPContext(() => {
     gsap.from('.officials-header', {
@@ -47,7 +60,7 @@ export const OfficialsSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-6 relative z-10 flex flex-col h-[700px]">
         <div className="officials-header mb-16 text-center">
           <h2 className="text-sm font-bold tracking-[0.2em] uppercase text-[#DF301C] mb-4 drop-shadow-sm">The People Behind the Game</h2>
-          <h3 className="text-4xl md:text-6xl font-black text-white tracking-tight">JDCA Management</h3>
+          <h3 className="text-[6rem] md:text-6xl font-black font-poppins text-white tracking-tight">JDCA Management</h3>
         </div>
 
         {/* Carousel Container */}
@@ -56,56 +69,93 @@ export const OfficialsSection: React.FC = () => {
             className="absolute inset-0 flex items-center justify-center transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)]"
             style={{
               transformStyle: 'preserve-3d',
-              transform: `translateZ(-400px) rotateY(${-activeIndex * (360 / officials.length)}deg)`
+              transform: `translateZ(-400px) rotateY(${-activeIndex * (360 / (isLoading ? 5 : officials.length))}deg)`
             }}
           >
-            {officials.map((off, idx) => {
-              // Fixed angle of this card on the cylinder
-              const theta = idx * (360 / officials.length);
-              const radius = 400; // The radius of our cylinder
-              
-              // Normalize activeIndex to determine which card is currently in front
-              const normalizedActive = ((activeIndex % officials.length) + officials.length) % officials.length;
-              const isActive = idx === normalizedActive;
-              const opacity = isActive ? 1 : 0.4;
+            {isLoading ? (
+              // Skeleton Loading State
+              Array.from({ length: 5 }).map((_, idx) => {
+                const theta = idx * (360 / 5);
+                const radius = 400;
+                const normalizedActive = ((activeIndex % 5) + 5) % 5;
+                const isActive = idx === normalizedActive;
+                const opacity = isActive ? 1 : 0.4;
 
-              const handleClick = () => {
-                if (isActive) return;
-                // Calculate shortest rotation path to the clicked card
-                let diff = idx - normalizedActive;
-                const half = Math.floor(officials.length / 2);
-                if (diff > half) diff -= officials.length;
-                else if (diff < -half) diff += officials.length;
-                setActiveIndex(prev => prev + diff);
-              };
+                return (
+                  <div 
+                    key={idx} 
+                    className="absolute w-full max-w-[300px] bg-white p-4 rounded-2xl shadow-2xl flex flex-col items-center pointer-events-none"
+                    style={{
+                      transform: `rotateY(${theta}deg) translateZ(${radius}px)`,
+                      opacity,
+                    }}
+                  >
+                    <div className="relative z-10 w-full aspect-square rounded-xl overflow-hidden mb-6">
+                      <Skeleton className="w-full h-full" />
+                    </div>
+                    <div className="flex flex-col items-center w-full space-y-3 pb-2">
+                      <Skeleton className="h-6 w-3/4" />
+                      <div className="w-10 h-1 bg-slate-200 rounded-full" />
+                      <Skeleton className="h-4 w-1/2" />
+                      <Skeleton className="h-3 w-1/3" />
+                    </div>
+                  </div>
+                );
+              })
+            ) : (
+              // Render Actual Officials
+              officials.map((off, idx) => {
+                // Fixed angle of this card on the cylinder
+                const theta = idx * (360 / officials.length);
+                const radius = 400; // The radius of our cylinder
+                
+                // Normalize activeIndex to determine which card is currently in front
+                const normalizedActive = ((activeIndex % officials.length) + officials.length) % officials.length;
+                const isActive = idx === normalizedActive;
+                const opacity = isActive ? 1 : 0.4;
 
-              return (
-                <div 
-                  key={idx} 
-                  onClick={handleClick}
-                  className={`absolute w-full max-w-[300px] bg-white p-4 rounded-2xl transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] shadow-2xl flex flex-col items-center group pointer-events-auto ${isActive ? 'cursor-default' : 'cursor-pointer hover:opacity-100'}`}
-                  style={{
-                    // Cards stay at a fixed place on the cylinder! No wrap-around jumps!
-                    transform: `rotateY(${theta}deg) translateZ(${radius}px)`,
-                    opacity,
-                  }}
-                >
-                  <div className="absolute inset-0 bg-gradient-to-br from-slate-100 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl pointer-events-none" />
-                  
-                  {/* Large Photo taking up top half with thin border */}
-                  <div className="relative z-10 w-full aspect-square bg-slate-200 rounded-xl flex items-center justify-center shadow-sm overflow-hidden border border-slate-200 transition-colors">
-                    <img src={off.image} alt={off.name} className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" draggable="false" />
+                const handleClick = () => {
+                  if (isActive) return;
+                  // Calculate shortest rotation path to the clicked card
+                  let diff = idx - normalizedActive;
+                  const half = Math.floor(officials.length / 2);
+                  if (diff > half) diff -= officials.length;
+                  else if (diff < -half) diff += officials.length;
+                  setActiveIndex(prev => prev + diff);
+                };
+
+                return (
+                  <div 
+                    key={idx} 
+                    onClick={handleClick}
+                    className={`absolute w-full max-w-[300px] bg-white p-4 rounded-2xl transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] shadow-2xl flex flex-col items-center group pointer-events-auto ${isActive ? 'cursor-default' : 'cursor-pointer hover:opacity-100'}`}
+                    style={{
+                      // Cards stay at a fixed place on the cylinder! No wrap-around jumps!
+                      transform: `rotateY(${theta}deg) translateZ(${radius}px)`,
+                      opacity,
+                    }}
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-br from-slate-100 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl pointer-events-none" />
+                    
+                    {/* Large Photo taking up top half with thin border */}
+                    <div className="relative z-10 w-full aspect-square bg-slate-200 rounded-xl flex items-center justify-center shadow-sm overflow-hidden border border-slate-200 transition-colors">
+                      {off.imageUrl ? (
+                        <img src={off.imageUrl} alt={off.name} className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" draggable="false" />
+                      ) : (
+                        <span className="text-slate-400 font-bold tracking-widest text-[10px] uppercase">No Image</span>
+                      )}
+                    </div>
+                    
+                    <div className="flex flex-col items-center w-full pt-6 pb-2 space-y-3 relative z-10">
+                      <h4 className="text-xl font-black text-slate-900 text-center">{off.name}</h4>
+                      <div className="w-10 h-1 bg-[#DF301C] rounded-full group-hover:w-16 transition-all duration-500" />
+                      <p className="text-[11px] font-bold text-[#DF301C] uppercase tracking-widest text-center">{off.role}</p>
+                      {off.quote && <p className="text-[10px] font-medium text-slate-500 text-center italic tracking-wider line-clamp-2">"{off.quote}"</p>}
+                    </div>
                   </div>
-                  
-                  <div className="flex flex-col items-center w-full pt-6 pb-2 space-y-3 relative z-10">
-                    <h4 className="text-xl font-black text-slate-900 text-center">{off.name}</h4>
-                    <div className="w-10 h-1 bg-[#DF301C] rounded-full group-hover:w-16 transition-all duration-500" />
-                    <p className="text-[11px] font-bold text-[#DF301C] uppercase tracking-widest text-center">{off.designation}</p>
-                    <p className="text-[10px] font-medium text-slate-500 text-center uppercase tracking-wider">{off.role}</p>
-                  </div>
-                </div>
-              );
-            })}
+                );
+              })
+            )}
           </div>
         </div>
 
