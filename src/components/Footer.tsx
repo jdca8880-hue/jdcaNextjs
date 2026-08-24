@@ -7,10 +7,19 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
           {/* Brand & Desc */}
           <div className="lg:col-span-2">
-            <h2 className="text-2xl font-bold text-white mb-1">JDCA</h2>
-            <h3 className="text-sm font-semibold text-[#DF301C] uppercase tracking-widest mb-6">
-              Jabalpur Division Cricket Association
-            </h3>
+            <div className="flex items-center gap-3 mb-6">
+              <img 
+                src="/jdcalogo.png" 
+                alt="JDCA Logo" 
+                className="w-12 h-12 object-contain"
+              />
+              <div>
+                <h2 className="text-2xl font-bold text-white mb-1">JDCA</h2>
+                <h3 className="text-xs font-semibold text-[#DF301C] uppercase tracking-widest">
+                  Jabalpur Division Cricket Association
+                </h3>
+              </div>
+            </div>
             <p className="text-sm leading-relaxed max-w-sm mb-8">
               The official digital presence of Jabalpur Division Cricket Association. Dedicated to developing and promoting cricket across the Jabalpur Division.
             </p>

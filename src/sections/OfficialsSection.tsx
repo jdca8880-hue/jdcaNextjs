@@ -35,16 +35,14 @@ export const OfficialsSection: React.FC = () => {
       id="officials" 
       className="w-full py-24 md:py-32 border-b border-white/10 overflow-hidden relative bg-transparent"
     >
-      {/* Local Grass Stadium Background for this section */}
-      <div
-        className="absolute inset-0 z-[-1] bg-cover bg-center bg-no-repeat bg-fixed"
-        style={{ backgroundImage: 'url("https://images.pexels.com/photos/3643039/pexels-photo-3643039.jpeg?auto=compress&cs=tinysrgb&w=2000")' }}
-      >
-        <div className="absolute inset-0 bg-green-950/40 mix-blend-multiply" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-black/60" />
+      {/* Premium Dark Background */}
+      <div className="absolute inset-0 z-[-1] bg-slate-950">
+        <div
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat bg-fixed opacity-30 grayscale"
+          style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?q=80&w=2000&auto=format&fit=crop")' }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-slate-950 via-transparent to-slate-950" />
       </div>
-
-      <div className="absolute inset-0 bg-black/20 backdrop-blur-md z-0" />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10 flex flex-col h-[700px]">
         <div className="officials-header mb-16 text-center">
@@ -53,55 +51,83 @@ export const OfficialsSection: React.FC = () => {
         </div>
 
         {/* Carousel Container */}
-        <div className="relative flex-1 w-full flex items-center justify-center perspective-[1500px]">
-          {officials.map((off, idx) => {
-            const offset = idx - activeIndex;
-            const absOffset = Math.abs(offset);
-            
-            // Calculate Coverflow properties
-            const isActive = offset === 0;
-            const zIndex = 50 - absOffset;
-            const rotateY = offset * -25; // Angle side cards inward
-            const translateX = offset * 220; // Spread out horizontally
-            const translateZ = absOffset * -150; // Push side cards back
-            const scale = isActive ? 1 : 0.85;
-            const opacity = isActive ? 1 : 0.6;
+        <div className="relative flex-1 w-full flex items-center justify-center perspective-[2000px] pointer-events-none">
+          <div 
+            className="absolute inset-0 flex items-center justify-center transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)]"
+            style={{
+              transformStyle: 'preserve-3d',
+              transform: `translateZ(-400px) rotateY(${-activeIndex * (360 / officials.length)}deg)`
+            }}
+          >
+            {officials.map((off, idx) => {
+              // Fixed angle of this card on the cylinder
+              const theta = idx * (360 / officials.length);
+              const radius = 400; // The radius of our cylinder
+              
+              // Normalize activeIndex to determine which card is currently in front
+              const normalizedActive = ((activeIndex % officials.length) + officials.length) % officials.length;
+              const isActive = idx === normalizedActive;
+              const opacity = isActive ? 1 : 0.4;
 
-            return (
-              <div 
-                key={idx} 
-                onClick={() => setActiveIndex(idx)}
-                className={`absolute w-full max-w-[320px] bg-slate-900/60 backdrop-blur-xl p-8 rounded-3xl border border-white/20 transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex flex-col items-center justify-center space-y-4 group ${isActive ? 'cursor-default' : 'cursor-pointer hover:border-green-400'}`}
-                style={{
-                  zIndex,
-                  transform: `translateX(${translateX}px) translateZ(${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`,
-                  opacity,
-                }}
-              >
-                <div className="absolute inset-0 bg-gradient-to-br from-green-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl pointer-events-none" />
-                
-                <div className="relative z-10 w-32 h-32 bg-black/50 rounded-full flex items-center justify-center border-4 border-white/30 shadow-xl group-hover:border-green-400 transition-colors overflow-hidden">
-                  <img src={off.image} alt={off.name} className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" draggable="false" />
+              const handleClick = () => {
+                if (isActive) return;
+                // Calculate shortest rotation path to the clicked card
+                let diff = idx - normalizedActive;
+                const half = Math.floor(officials.length / 2);
+                if (diff > half) diff -= officials.length;
+                else if (diff < -half) diff += officials.length;
+                setActiveIndex(prev => prev + diff);
+              };
+
+              return (
+                <div 
+                  key={idx} 
+                  onClick={handleClick}
+                  className={`absolute w-full max-w-[300px] bg-white p-4 rounded-2xl transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] shadow-2xl flex flex-col items-center group pointer-events-auto ${isActive ? 'cursor-default' : 'cursor-pointer hover:opacity-100'}`}
+                  style={{
+                    // Cards stay at a fixed place on the cylinder! No wrap-around jumps!
+                    transform: `rotateY(${theta}deg) translateZ(${radius}px)`,
+                    opacity,
+                  }}
+                >
+                  <div className="absolute inset-0 bg-gradient-to-br from-slate-100 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl pointer-events-none" />
+                  
+                  {/* Large Photo taking up top half with thin border */}
+                  <div className="relative z-10 w-full aspect-square bg-slate-200 rounded-xl flex items-center justify-center shadow-sm overflow-hidden border border-slate-200 transition-colors">
+                    <img src={off.image} alt={off.name} className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" draggable="false" />
+                  </div>
+                  
+                  <div className="flex flex-col items-center w-full pt-6 pb-2 space-y-3 relative z-10">
+                    <h4 className="text-xl font-black text-slate-900 text-center">{off.name}</h4>
+                    <div className="w-10 h-1 bg-[#DF301C] rounded-full group-hover:w-16 transition-all duration-500" />
+                    <p className="text-[11px] font-bold text-[#DF301C] uppercase tracking-widest text-center">{off.designation}</p>
+                    <p className="text-[10px] font-medium text-slate-500 text-center uppercase tracking-wider">{off.role}</p>
+                  </div>
                 </div>
-                
-                <h4 className="text-2xl font-black text-white text-center mt-6">{off.name}</h4>
-                <div className="w-12 h-1 bg-green-500/50 rounded-full group-hover:w-20 group-hover:bg-green-400 transition-all duration-500" />
-                <p className="text-sm font-bold text-[#DF301C] uppercase tracking-widest text-center">{off.designation}</p>
-                <p className="text-xs font-medium text-slate-300 text-center uppercase tracking-wider">{off.role}</p>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
 
         {/* Navigation Dots */}
         <div className="flex justify-center items-center gap-4 mt-8 relative z-50">
-          {officials.map((_, idx) => (
-            <button
-              key={idx}
-              onClick={() => setActiveIndex(idx)}
-              className={`w-3 h-3 rounded-full transition-all duration-300 ${activeIndex === idx ? 'bg-green-500 scale-150 shadow-[0_0_10px_rgba(34,197,94,0.8)]' : 'bg-white/30 hover:bg-white/50'}`}
-            />
-          ))}
+          {officials.map((_, idx) => {
+            const normalizedActive = ((activeIndex % officials.length) + officials.length) % officials.length;
+            const isActive = idx === normalizedActive;
+            return (
+              <button
+                key={idx}
+                onClick={() => {
+                  let diff = idx - normalizedActive;
+                  const half = Math.floor(officials.length / 2);
+                  if (diff > half) diff -= officials.length;
+                  else if (diff < -half) diff += officials.length;
+                  setActiveIndex(prev => prev + diff);
+                }}
+                className={`w-3 h-3 rounded-full transition-all duration-300 ${isActive ? 'bg-[#DF301C] scale-150 shadow-[0_0_10px_rgba(223,48,28,0.8)]' : 'bg-white/30 hover:bg-white/50'}`}
+              />
+            );
+          })}
         </div>
 
         <div className="mt-12 text-center officials-header relative z-10">

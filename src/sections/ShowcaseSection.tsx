@@ -95,19 +95,22 @@ export const ShowcaseSection: React.FC = () => {
           {/* Main Hero Typography */}
           <div className="hero-content hero-parallax absolute flex flex-col items-center justify-center space-y-5 text-center max-w-4xl z-20">
             <span className="text-[10px] md:text-xs font-semibold tracking-[0.3em] uppercase text-[#DF301C]">
-              Jabalpur Division<br/>Cricket Association
+              Jabalpur Divisional<br/>Cricket Association
             </span>
             <h1 className="text-5xl md:text-8xl font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-[#cc5500] via-slate-300 to-[#0f6015] drop-shadow-2xl shadow-black pb-2">
-              Where Cricket Meets Opportunity
+              Where Jabalpur Cricket Comes Alive
             </h1>
             <p className="text-lg md:text-xl text-neutral-200 font-medium max-w-2xl mx-auto drop-shadow-xl opacity-90 shadow-black">
-              Building a stronger cricketing community across Jabalpur Division through competition, development and opportunity.
+              Building pathways, creating opportunities and strengthening competitive cricket across the Jabalpur Division.
             </p>
+            <div className="text-[10px] font-bold text-orange-400 uppercase tracking-widest mt-2 bg-black/40 px-4 py-1.5 rounded-full border border-orange-500/30">
+              Registered in 1999 • Jabalpur, Madhya Pradesh
+            </div>
             <div className="pt-6 flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-4">
-              <button className="pointer-events-auto px-8 py-3 rounded bg-emerald-600 border border-emerald-500 text-slate-900 text-sm font-bold hover:bg-emerald-500 transition-all duration-300 shadow-2xl">
+              <button className="pointer-events-auto px-8 py-3 rounded bg-orange-500 border border-orange-500 text-white text-sm font-bold hover:bg-orange-600 transition-all duration-300 shadow-lg shadow-orange-500/30">
                 Explore JDCA
               </button>
-              <button className="pointer-events-auto px-8 py-3 rounded bg-white/10 backdrop-blur-lg border border-slate-200 text-slate-900 text-sm font-bold hover:bg-white/20 transition-all duration-300 shadow-2xl">
+              <button className="pointer-events-auto px-8 py-3 rounded bg-emerald-600 border border-emerald-500 text-white text-sm font-bold hover:bg-emerald-500 transition-all duration-300 shadow-lg shadow-emerald-500/30">
                 Fixtures & Results
               </button>
             </div>

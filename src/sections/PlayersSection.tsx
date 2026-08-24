@@ -71,9 +71,9 @@ export const PlayersSection: React.FC = () => {
             key={i} 
             className="smoke-particle absolute bg-slate-300 rounded-full blur-[50px] mix-blend-multiply"
             style={{
-              width: `${Math.random() * 400 + 200}px`,
-              height: `${Math.random() * 400 + 200}px`,
-              left: `${Math.random() * 100}%`,
+              width: `${(i * 137 % 400) + 200}px`,
+              height: `${(i * 251 % 400) + 200}px`,
+              left: `${(i * 37) % 100}%`,
               bottom: '-20%',
             }}
           />

@@ -1,186 +1,201 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
-import gsap from 'gsap';
-import { useGSAPContext } from '@/hooks/useGSAPContext';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatedButton } from '@/components/ui/AnimatedButton';
+
+const TOURNAMENTS = [
+  {
+    id: 'all',
+    name: 'All Matches',
+    matches: [
+      { id: 1, date: '14 Nov 2026', time: '09:30 IST', venue: 'Wright Town Stadium', team1: 'Jabalpur City XI', team2: 'Katni District', status: 'Upcoming', result: '-', tournament: 'Senior Divisional' },
+      { id: 4, date: '20 Nov 2026', time: '14:00 IST', venue: 'Wright Town Stadium', team1: 'Jabalpur Queens', team2: 'Narsinghpur Royals', status: 'Live', result: 'JBP needs 42 in 30 balls', tournament: 'Women’s T20 League' },
+      { id: 6, date: '11 Nov 2026', time: '09:00 IST', venue: 'Railway Stadium', team1: 'Mandla District U19', team2: 'Seoni District U19', status: 'Completed', result: 'Mandla won by 4 wkts', tournament: 'Under-19 Inter-District' },
+    ]
+  },
+  {
+    id: 'senior',
+    name: 'Senior',
+    matches: [
+      { id: 1, date: '14 Nov 2026', time: '09:30 IST', venue: 'Wright Town Stadium', team1: 'Jabalpur City XI', team2: 'Katni District', status: 'Upcoming', result: '-', tournament: 'Senior Divisional' },
+      { id: 2, date: '15 Nov 2026', time: '09:30 IST', venue: 'Railway Stadium', team1: 'Seoni District', team2: 'Mandla District', status: 'Upcoming', result: '-', tournament: 'Senior Divisional' },
+      { id: 3, date: '10 Nov 2026', time: '09:30 IST', venue: 'Wright Town Stadium', team1: 'Jabalpur City XI', team2: 'Narsinghpur', status: 'Completed', result: 'Jabalpur won by 8 wkts', tournament: 'Senior Divisional' },
+    ]
+  },
+  {
+    id: 'junior',
+    name: 'Junior',
+    matches: [
+      { id: 6, date: '11 Nov 2026', time: '09:00 IST', venue: 'Railway Stadium', team1: 'Mandla District U19', team2: 'Seoni District U19', status: 'Completed', result: 'Mandla won by 4 wkts', tournament: 'Under-19 Inter-District' },
+      { id: 7, date: '12 Nov 2026', time: '09:00 IST', venue: 'Wright Town Stadium', team1: 'Jabalpur U19', team2: 'Katni U19', status: 'Completed', result: 'Match Drawn', tournament: 'Under-19 Inter-District' },
+    ]
+  },
+  {
+    id: 'womens',
+    name: 'Women\'s',
+    matches: [
+      { id: 4, date: '20 Nov 2026', time: '14:00 IST', venue: 'Wright Town Stadium', team1: 'Jabalpur Queens', team2: 'Narsinghpur Royals', status: 'Live', result: 'JBP needs 42 in 30 balls', tournament: 'Women’s T20 League' },
+      { id: 5, date: '21 Nov 2026', time: '14:00 IST', venue: 'Railway Stadium', team1: 'Katni Strikers', team2: 'Mandla Stars', status: 'Upcoming', result: '-', tournament: 'Women’s T20 League' },
+    ]
+  },
+  {
+    id: 'club',
+    name: 'Club',
+    matches: [
+      { id: 8, date: '01 Dec 2026', time: '09:30 IST', venue: 'Wright Town Stadium', team1: 'Tech Titans', team2: 'Finance Kings', status: 'Upcoming', result: '-', tournament: 'N.M. Patel Trophy' },
+    ]
+  },
+  {
+    id: 't20',
+    name: 'T20',
+    matches: [
+      { id: 9, date: '05 Dec 2026', time: '18:00 IST', venue: 'Wright Town Stadium', team1: 'Jabalpur Kings', team2: 'Katni Royals', status: 'Upcoming', result: '-', tournament: 'Late Raju Dubey T20' },
+    ]
+  }
+];
 
 export const FixturesSection: React.FC = () => {
-  const containerRef = useRef<HTMLElement>(null);
-  const [activeIndex, setActiveIndex] = useState(1);
-  
-  const matches = [
-    {
-      competition: 'JDCA Senior Divisional Trophy',
-      date: 'Sat, 14 Nov 2026',
-      venue: 'Wright Town Stadium',
-      team1: 'Jabalpur City XI',
-      team2: 'Katni District',
-      status: 'Upcoming',
-      result: 'Starts 09:30 IST'
-    },
-    {
-      competition: 'Women’s T20 League',
-      date: 'Fri, 20 Nov 2026',
-      venue: 'Wright Town Stadium',
-      team1: 'Jabalpur Queens',
-      team2: 'Narsinghpur Royals',
-      status: 'Live',
-      result: 'Jabalpur needs 42 runs in 30 balls'
-    },
-    {
-      competition: 'Under-19 Inter-District',
-      date: 'Wed, 11 Nov 2026',
-      venue: 'Railway Stadium',
-      team1: 'Mandla District U19',
-      team2: 'Seoni District U19',
-      status: 'Completed',
-      result: 'Mandla won by 4 wickets'
-    },
-    {
-      competition: 'Corporate League Cup',
-      date: 'Sun, 01 Dec 2026',
-      venue: 'Wright Town Stadium',
-      team1: 'Tech Titans',
-      team2: 'Finance Kings',
-      status: 'Upcoming',
-      result: 'Finals Match'
-    }
-  ];
+  const [activeTournament, setActiveTournament] = useState(TOURNAMENTS[0].id);
 
-  useGSAPContext(() => {
-    gsap.from('.fixture-header', {
-      scrollTrigger: {
-        trigger: containerRef.current,
-        start: 'top 85%',
-      },
-      y: 50,
-      opacity: 0,
-      duration: 1,
-      ease: 'power3.out'
-    });
-  }, containerRef);
+  const currentTournament = TOURNAMENTS.find(t => t.id === activeTournament) || TOURNAMENTS[0];
 
   return (
-    <section 
-      ref={containerRef} 
-      id="fixtures" 
-      className="w-full py-24 md:py-32 overflow-hidden relative bg-transparent"
-    >
-      {/* Local Grass Stadium Background for this section */}
-      <div
-        className="absolute inset-0 z-[-1] bg-cover bg-center bg-no-repeat bg-fixed"
-        style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?q=80&w=2000&auto=format&fit=crop")' }}
-      >
-        <div className="absolute inset-0 bg-green-950/40 mix-blend-multiply" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-black/60" />
+    <section id="fixtures" className="w-full py-24 md:py-32 relative bg-slate-950 overflow-hidden border-t border-slate-800">
+      {/* Premium Dark Background */}
+      <div className="absolute inset-0 z-0">
+        <div
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat bg-fixed opacity-10 grayscale"
+          style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1504450758481-7338eba7524a?q=80&w=2000&auto=format&fit=crop")' }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-slate-950 via-transparent to-slate-950" />
       </div>
 
-      {/* Glassmorphism backing */}
-      <div className="absolute inset-0 bg-black/20 backdrop-blur-md z-0" />
-
-      <div className="max-w-7xl mx-auto px-6 relative z-10 flex flex-col h-[750px]">
-        <div className="fixtures-header mb-16 text-center">
-          <h2 className="text-sm font-bold tracking-[0.3em] uppercase text-[#DF301C] mb-4 drop-shadow-md">
+      <div className="max-w-7xl mx-auto px-6 relative z-10 flex flex-col">
+        <div className="fixtures-header mb-12 text-center max-w-3xl mx-auto">
+          <motion.h2 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            className="text-sm font-bold tracking-[0.3em] uppercase text-[#DF301C] mb-4 drop-shadow-sm"
+          >
             Match Center
-          </h2>
-          <h3 className="text-4xl md:text-6xl font-black text-white tracking-tight drop-shadow-lg">
-            Fixtures & Results
-          </h3>
+          </motion.h2>
+          <motion.h3 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="text-4xl md:text-5xl font-black text-white tracking-tight mb-4"
+          >
+            Every Match. Every Result. One Place.
+          </motion.h3>
+          <motion.p
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ delay: 0.2 }}
+            className="text-slate-400 text-lg"
+          >
+            Follow cricket happening across the Jabalpur Division.
+          </motion.p>
         </div>
 
-        {/* 3D Coverflow Carousel Container */}
-        <div className="relative flex-1 w-full flex items-center justify-center perspective-[1500px]">
-          {matches.map((match, idx) => {
-            const offset = idx - activeIndex;
-            const absOffset = Math.abs(offset);
-            
-            // Calculate Coverflow properties
-            const isActive = offset === 0;
-            const zIndex = 50 - absOffset;
-            const rotateY = offset * -35; // Angle cards inward
-            const translateX = offset * 250; // Spread out horizontally
-            const translateZ = absOffset * -200; // Push back side cards
-            const scale = isActive ? 1 : 0.8;
-            const opacity = isActive ? 1 : 0.5;
-
-            return (
-              <div 
-                key={idx} 
-                onClick={() => setActiveIndex(idx)}
-                className={`absolute w-full max-w-[600px] rounded-3xl p-6 md:p-10 bg-black/60 backdrop-blur-xl border border-white/20 transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden group ${isActive ? 'cursor-default' : 'cursor-pointer hover:border-amber-500'}`}
-                style={{
-                  zIndex,
-                  transform: `translateX(${translateX}px) translateZ(${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`,
-                  opacity,
-                }}
-              >
-                {/* Premium internal shine */}
-                <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
-                
-                <div className="relative z-10 flex flex-col justify-between h-full">
-                  
-                  {/* Top Bar */}
-                  <div className="flex justify-between items-center mb-12 pb-4 border-b border-white/10">
-                    <span className="text-[10px] md:text-xs font-black uppercase tracking-[0.2em] text-amber-400">
-                      {match.competition}
-                    </span>
-                    <span className="text-[10px] md:text-xs text-slate-300 font-medium tracking-wide">
-                      {match.date}
-                    </span>
-                  </div>
-                  
-                  {/* Teams & VS */}
-                  <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-                    <div className="flex-1 text-center md:text-right">
-                      <h4 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-                        {match.team1}
-                      </h4>
-                    </div>
-                    
-                    <div className="flex flex-col items-center justify-center px-4 shrink-0">
-                      <span className="text-3xl font-black italic tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-amber-300 to-amber-600 drop-shadow-[0_0_15px_rgba(34,197,94,0.5)]">
-                        VS
-                      </span>
-                      <span className="mt-2 text-[9px] uppercase font-bold tracking-[0.3em] px-3 py-1 rounded-full bg-white/10 border border-white/20 text-white">
-                        {match.status}
-                      </span>
-                    </div>
-
-                    <div className="flex-1 text-center md:text-left">
-                      <h4 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-                        {match.team2}
-                      </h4>
-                    </div>
-                  </div>
-
-                  {/* Result Bar */}
-                  <div className="mt-12 text-center bg-white/10 rounded-xl py-3 border border-white/10 backdrop-blur-sm">
-                    <span className="text-sm font-bold text-white tracking-wide">
-                      {match.result}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Navigation Dots */}
-        <div className="flex justify-center items-center gap-3 mt-10 relative z-50">
-          {matches.map((_, idx) => (
+        {/* Tournament Filters */}
+        <div className="flex flex-wrap justify-center gap-3 mb-12">
+          {TOURNAMENTS.map((tournament) => (
             <button
-              key={idx}
-              onClick={() => setActiveIndex(idx)}
-              className={`w-3 h-3 rounded-full transition-all duration-300 ${activeIndex === idx ? 'bg-amber-500 scale-150 shadow-[0_0_10px_rgba(34,197,94,0.8)]' : 'bg-white/30 hover:bg-white/50'}`}
-            />
+              key={tournament.id}
+              onClick={() => setActiveTournament(tournament.id)}
+              className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 ${
+                activeTournament === tournament.id 
+                ? 'bg-orange-500 text-white shadow-lg shadow-orange-500/30' 
+                : 'bg-slate-900/80 text-slate-400 hover:bg-slate-800 hover:text-white backdrop-blur-md border border-slate-800'
+              }`}
+            >
+              {tournament.name}
+            </button>
           ))}
         </div>
 
-        <div className="fixture-header mt-12 text-center relative z-50">
-          <button className="px-10 py-4 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-sm font-black uppercase tracking-widest hover:bg-amber-500 transition-all shadow-[0_0_30px_rgba(0,0,0,0.5)]">
-            Full Match Center
-          </button>
+        {/* Fixture Table */}
+        <div className="w-full overflow-x-auto pb-4">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeTournament}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.3 }}
+              className="min-w-[900px] w-full rounded-2xl bg-slate-900/60 backdrop-blur-xl border border-slate-800 overflow-hidden shadow-2xl"
+            >
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="bg-slate-950/80 border-b border-slate-800 text-xs uppercase tracking-wider text-slate-400">
+                    <th className="p-6 font-bold">Tournament</th>
+                    <th className="p-6 font-bold">Date & Time</th>
+                    <th className="p-6 font-bold">Match</th>
+                    <th className="p-6 font-bold">Venue</th>
+                    <th className="p-6 font-bold text-center">Status</th>
+                    <th className="p-6 font-bold text-right">Result</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/50">
+                  {currentTournament.matches.map((match) => (
+                    <tr key={match.id} className="hover:bg-slate-800/30 transition-colors group">
+                      <td className="p-6">
+                        <span className="text-[10px] font-bold uppercase tracking-widest text-orange-400 bg-orange-500/10 px-3 py-1 rounded-full border border-orange-500/20">
+                          {match.tournament}
+                        </span>
+                      </td>
+                      <td className="p-6">
+                        <div className="font-bold text-white whitespace-nowrap">{match.date}</div>
+                        <div className="text-sm text-slate-400">{match.time}</div>
+                      </td>
+                      <td className="p-6">
+                        <div className="flex flex-col gap-1">
+                          <span className="font-bold text-slate-200">{match.team1}</span>
+                          <span className="text-xs font-black text-slate-600 italic">VS</span>
+                          <span className="font-bold text-slate-200">{match.team2}</span>
+                        </div>
+                      </td>
+                      <td className="p-6 text-sm text-slate-300">
+                        {match.venue}
+                      </td>
+                      <td className="p-6 text-center">
+                        <span className={`inline-flex items-center justify-center px-3 py-1 text-[10px] uppercase font-bold tracking-widest rounded-full ${
+                          match.status === 'Live' ? 'bg-red-500/20 text-red-400 border border-red-500/30 animate-pulse' :
+                          match.status === 'Completed' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' :
+                          'bg-slate-800 text-slate-400 border border-slate-700'
+                        }`}>
+                          {match.status}
+                        </span>
+                      </td>
+                      <td className="p-6 text-right font-medium text-sm text-slate-300">
+                        {match.result}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </motion.div>
+          </AnimatePresence>
         </div>
+
+        {/* Notice */}
+        <div className="mt-6 text-center">
+          <p className="text-xs text-slate-500 italic">
+            * Fixtures, teams, venues and results should be published only after confirmation through the relevant official competition records.
+          </p>
+        </div>
+
+        <motion.div 
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ delay: 0.3 }}
+          className="mt-12 flex justify-center"
+        >
+          <AnimatedButton>
+            View All Fixtures & Results
+          </AnimatedButton>
+        </motion.div>
       </div>
     </section>
   );
