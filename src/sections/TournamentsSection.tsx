@@ -36,42 +36,42 @@ export const TournamentsSection: React.FC<TournamentsSectionProps> = ({ tourname
   const containerRef = useRef(null);
 
   // Fallback if no tournaments provided from Sanity
-  const defaultTournaments = [
+  const defaultTournaments: Tournament[] = [
     {
       name: 'Inter-District Cricket',
       description: 'Inter-district competitions bring together representative teams from across the division. Categories include Senior Men, Boys\' Age-Group, Senior Women, and Girls\' Age-Group.',
       tag: 'Representative',
-      image: "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?q=80&w=800&auto=format&fit=crop"
+      imageUrl: "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?q=80&w=800&auto=format&fit=crop"
     },
     {
       name: 'N. M. Patel Cricket Tournament',
       description: 'An inter-club \'A\' Grade multi-day cricket competition associated with the Jabalpur Division.',
       tag: 'Multi-Day',
-      image: "https://images.unsplash.com/photo-1531415074968-036ba1b575da?q=80&w=800&auto=format&fit=crop"
+      imageUrl: "https://images.unsplash.com/photo-1531415074968-036ba1b575da?q=80&w=800&auto=format&fit=crop"
     },
     {
       name: 'Late Raju Dubey T20',
       description: 'A T20 tournament conducted within the Jabalpur divisional cricket structure.',
       tag: 'T20',
-      image: "https://images.unsplash.com/photo-1593341646782-e0b495cff86d?q=80&w=800&auto=format&fit=crop"
+      imageUrl: "https://images.unsplash.com/photo-1593341646782-e0b495cff86d?q=80&w=800&auto=format&fit=crop"
     },
     {
       name: 'Jabalpur Premier League',
       description: 'A local league providing another competitive platform for cricket in the region.',
       tag: 'League',
-      image: "https://images.unsplash.com/photo-1518063319789-7217e6706b04?q=80&w=800&auto=format&fit=crop"
+      imageUrl: "https://images.unsplash.com/photo-1518063319789-7217e6706b04?q=80&w=800&auto=format&fit=crop"
     },
     {
       name: 'Inter Block Cricket Tournament',
       description: 'A competition designed to expand participation and competitive opportunities across different parts of the division.',
       tag: 'Development',
-      image: "https://images.unsplash.com/photo-1624194697486-5318fb442751?q=80&w=800&auto=format&fit=crop"
+      imageUrl: "https://images.unsplash.com/photo-1624194697486-5318fb442751?q=80&w=800&auto=format&fit=crop"
     },
     {
       name: 'C. L. Bhati T20 Tournament',
       description: 'A T20 competition forming part of the cricketing calendar associated with the Jabalpur Division.',
       tag: 'T20',
-      image: "https://images.unsplash.com/photo-1587384474964-3a06ce1ce699?q=80&w=800&auto=format&fit=crop"
+      imageUrl: "https://images.unsplash.com/photo-1587384474964-3a06ce1ce699?q=80&w=800&auto=format&fit=crop"
     },
   ];
 
@@ -137,9 +137,9 @@ export const TournamentsSection: React.FC<TournamentsSectionProps> = ({ tourname
 
                 {/* Image Block (Right side on desktop) */}
                 <div className="relative w-full md:w-1/2 h-64 md:h-full overflow-hidden">
-                  {t.imageUrl || (t as any).image ? (
+                  {t.imageUrl ? (
                     <img 
-                      src={t.imageUrl || (t as any).image} 
+                      src={t.imageUrl} 
                       alt={t.name}
                       className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     />
