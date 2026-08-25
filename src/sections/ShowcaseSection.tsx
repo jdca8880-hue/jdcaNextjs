@@ -120,19 +120,19 @@ export const ShowcaseSection: React.FC = () => {
           </div>
 
           <div id="moment-1" className="moment-1 absolute flex flex-col items-center text-center opacity-0 max-w-4xl z-20 w-full px-4">
-            <h2 className="inline-block text-[8rem] md:text-5xl lg:text-6xl font-bold font-poppins tracking-tight bg-[linear-gradient(to_right,#bf953f,#fcf6ba,#b38728,#fbf5b7,#aa771c)] bg-clip-text text-transparent drop-shadow-[0_4px_4px_rgba(0,0,0,0.8)]">
+            <h2 className="inline-block text-5xl md:text-[8rem] lg:text-[8rem] font-bold font-poppins tracking-tight bg-[linear-gradient(to_right,#bf953f,#fcf6ba,#b38728,#fbf5b7,#aa771c)] bg-clip-text text-transparent drop-shadow-[0_4px_4px_rgba(0,0,0,0.8)]">
               Since 1999
             </h2>
           </div>
 
           <div id="moment-2" className="moment-2 absolute flex flex-col items-center text-center opacity-0 max-w-4xl z-20 w-full px-4">
-            <h2 className="inline-block text-[8rem] md:text-5xl lg:text-6xl font-bold font-poppins tracking-tight bg-[linear-gradient(to_right,#bf953f,#fcf6ba,#b38728,#fbf5b7,#aa771c)] bg-clip-text text-transparent drop-shadow-[0_4px_4px_rgba(0,0,0,0.8)]">
+            <h2 className="inline-block text-5xl md:text-[8rem] lg:text-[8rem] font-bold font-poppins tracking-tight bg-[linear-gradient(to_right,#bf953f,#fcf6ba,#b38728,#fbf5b7,#aa771c)] bg-clip-text text-transparent drop-shadow-[0_4px_4px_rgba(0,0,0,0.8)]">
               Grassroots to Glory
             </h2>
           </div>
 
           <div id="moment-3" className="moment-3 absolute flex flex-col items-center text-center opacity-0 max-w-4xl z-20 w-full px-4">
-            <h2 className="inline-block text-[8rem] md:text-5xl lg:text-6xl font-bold font-poppins tracking-tight bg-[linear-gradient(to_right,#bf953f,#fcf6ba,#b38728,#fbf5b7,#aa771c)] bg-clip-text text-transparent drop-shadow-[0_4px_4px_rgba(0,0,0,0.8)]">
+            <h2 className="inline-block text-5xl md:text-[8rem] lg:text-[8rem] font-bold font-poppins tracking-tight bg-[linear-gradient(to_right,#bf953f,#fcf6ba,#b38728,#fbf5b7,#aa771c)] bg-clip-text text-transparent drop-shadow-[0_4px_4px_rgba(0,0,0,0.8)]">
               The Spirit of the Game
             </h2>
           </div>

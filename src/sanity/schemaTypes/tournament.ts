@@ -1,7 +1,7 @@
 import { defineField, defineType } from 'sanity'
 
 export default defineType({
-  name: 'tournament',
+  name: 'tournaments',
   title: 'Tournaments',
   type: 'document',
   fields: [

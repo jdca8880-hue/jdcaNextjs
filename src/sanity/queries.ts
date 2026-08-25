@@ -74,7 +74,7 @@ export const GET_SITE_SETTINGS = defineQuery(`
 
 // Fetch tournaments
 export const GET_TOURNAMENTS = defineQuery(`
-  *[_type == "tournament"] | order(order asc) {
+  *[_type == "tournaments"] | order(order asc) {
     _id,
     name,
     tag,

@@ -26,7 +26,7 @@ export const FrameCanvas = forwardRef<FrameCanvasRef, FrameCanvasProps>(({ class
     
     const canvas = canvasRef.current;
     // optimization: alpha: false, desynchronized: true (bypasses standard compositor for lower latency)
-    const ctx = canvas.getContext('2d', { alpha: false, desynchronized: true }); 
+    const ctx = canvas.getContext('2d'); 
     if (!ctx) return;
 
     const img = frameLoader.getLoadedFrame(currentFrameIndexRef.current);
