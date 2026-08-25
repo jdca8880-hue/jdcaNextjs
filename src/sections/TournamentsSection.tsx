@@ -41,31 +41,31 @@ export const TournamentsSection: React.FC<TournamentsSectionProps> = ({ tourname
       name: 'Inter-District Cricket',
       description: 'Inter-district competitions bring together representative teams from across the division. Categories include Senior Men, Boys\' Age-Group, Senior Women, and Girls\' Age-Group.',
       tag: 'Representative',
-      imageUrl: "https://images.pexels.com/photos/3628912/pexels-photo-3628912.jpeg?auto=compress&cs=tinysrgb&w=800"
+      imageUrl: "https://images.pexels.com/photos/34563722/pexels-photo-34563722.png"
     },
     {
       name: 'N. M. Patel Cricket Tournament',
       description: 'An inter-club \'A\' Grade multi-day cricket competition associated with the Jabalpur Division.',
       tag: 'Multi-Day',
-      imageUrl: "https://images.pexels.com/photos/3643039/pexels-photo-3643039.jpeg?auto=compress&cs=tinysrgb&w=800"
+      imageUrl: "https://pixabay.com/images/download/anilsharma26-cricket-7874028_1920.jpg"
     },
     {
       name: 'Division Cricket Tournament',
       description: 'A competitive divisional tournament for local teams.',
       tag: 'Divisional',
-      imageUrl: "https://images.pexels.com/photos/11038234/pexels-photo-11038234.jpeg?auto=compress&cs=tinysrgb&w=800"
+      imageUrl: "https://pixabay.com/images/download/x-262180_1920.jpg"
     },
     {
       name: 'Jabalpur Premier League',
       description: 'A local league providing another competitive platform for cricket in the region.',
       tag: 'League',
-      imageUrl: "https://images.pexels.com/photos/2821215/pexels-photo-2821215.jpeg?auto=compress&cs=tinysrgb&w=800"
+      imageUrl: "https://pixabay.com/images/download/x-662956_1920.jpg"
     },
     {
       name: 'Inter Block Cricket Tournament',
       description: 'A competition designed to expand participation and competitive opportunities across different parts of the division.',
       tag: 'Development',
-      imageUrl: "https://images.pexels.com/photos/3628912/pexels-photo-3628912.jpeg?auto=compress&cs=tinysrgb&w=800"
+      imageUrl: "https://images.pexels.com/photos/34563722/pexels-photo-34563722.png"
     }
   ];
 
