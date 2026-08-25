@@ -41,31 +41,31 @@ export const TournamentsSection: React.FC<TournamentsSectionProps> = ({ tourname
       name: 'Inter-District Cricket',
       description: 'Inter-district competitions bring together representative teams from across the division. Categories include Senior Men, Boys\' Age-Group, Senior Women, and Girls\' Age-Group.',
       tag: 'Representative',
-      imageUrl: "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?q=80&w=800&auto=format&fit=crop"
+      imageUrl: "https://images.pexels.com/photos/3628912/pexels-photo-3628912.jpeg?auto=compress&cs=tinysrgb&w=800"
     },
     {
       name: 'N. M. Patel Cricket Tournament',
       description: 'An inter-club \'A\' Grade multi-day cricket competition associated with the Jabalpur Division.',
       tag: 'Multi-Day',
-      imageUrl: "https://images.unsplash.com/photo-1531415074968-036ba1b575da?q=80&w=800&auto=format&fit=crop"
+      imageUrl: "https://images.pexels.com/photos/3643039/pexels-photo-3643039.jpeg?auto=compress&cs=tinysrgb&w=800"
     },
     {
       name: 'Division Cricket Tournament',
       description: 'A competitive divisional tournament for local teams.',
       tag: 'Divisional',
-      imageUrl: "https://images.unsplash.com/photo-1593341646782-e0b495cff86d?q=80&w=800&auto=format&fit=crop"
+      imageUrl: "https://images.pexels.com/photos/11038234/pexels-photo-11038234.jpeg?auto=compress&cs=tinysrgb&w=800"
     },
     {
       name: 'Jabalpur Premier League',
       description: 'A local league providing another competitive platform for cricket in the region.',
       tag: 'League',
-      imageUrl: "https://images.unsplash.com/photo-1518063319789-7217e6706b04?q=80&w=800&auto=format&fit=crop"
+      imageUrl: "https://images.pexels.com/photos/2821215/pexels-photo-2821215.jpeg?auto=compress&cs=tinysrgb&w=800"
     },
     {
       name: 'Inter Block Cricket Tournament',
       description: 'A competition designed to expand participation and competitive opportunities across different parts of the division.',
       tag: 'Development',
-      imageUrl: "https://images.unsplash.com/photo-1624194697486-5318fb442751?q=80&w=800&auto=format&fit=crop"
+      imageUrl: "https://images.pexels.com/photos/3628912/pexels-photo-3628912.jpeg?auto=compress&cs=tinysrgb&w=800"
     }
   ];
 
