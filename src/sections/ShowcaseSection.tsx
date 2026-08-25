@@ -3,6 +3,7 @@
 import React, { useRef } from 'react';
 import { FrameCanvas, FrameCanvasRef } from '@/components/FrameCanvas';
 import { ProgressNav } from '@/components/ProgressNav';
+import { AnimatedButton } from '@/components/ui/AnimatedButton';
 import { useGSAPContext } from '@/hooks/useGSAPContext';
 import { FRAME_CONFIG } from '@/utilities/frameConfig';
 import { gsap } from '@/utilities/gsap';
@@ -94,14 +95,19 @@ export const ShowcaseSection: React.FC = () => {
 
           {/* Main Hero Typography */}
           <div className="hero-content hero-parallax absolute flex flex-col items-center justify-center space-y-8 text-center max-w-6xl z-20 w-full px-4">
-            <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold tracking-tight text-white drop-shadow-[0_4px_4px_rgba(0,0,0,0.6)] uppercase">
+            <h1 className="inline-block text-4xl md:text-5xl lg:text-7xl font-bold tracking-tight bg-[linear-gradient(to_right,#bf953f,#fcf6ba,#b38728,#fbf5b7,#aa771c)] bg-clip-text text-transparent drop-shadow-[0_4px_4px_rgba(0,0,0,0.8)] uppercase">
               Jabalpur Division <br/> Cricket Association
             </h1>
             
-            <div className="pt-4 flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-6">
-              <button className="pointer-events-auto px-8 py-3.5 rounded-xl bg-[#DF301C] text-white text-base font-bold hover:bg-[#c22816] transition-all duration-300 shadow-[0_5px_0_#9F1239] hover:translate-y-1 hover:shadow-none active:shadow-none border-2 border-black">
+            <div className="pt-4 flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-6 pointer-events-auto">
+              <AnimatedButton onClick={() => {
+                const element = document.getElementById('tournaments');
+                if (element) {
+                  element.scrollIntoView({ behavior: 'smooth' });
+                }
+              }}>
                 Explore JDCA
-              </button>
+              </AnimatedButton>
             </div>
 
             {/* Minimal Scroll Indicator */}
@@ -114,19 +120,19 @@ export const ShowcaseSection: React.FC = () => {
           </div>
 
           <div id="moment-1" className="moment-1 absolute flex flex-col items-center text-center opacity-0 max-w-4xl z-20 w-full px-4">
-            <h2 className="text-[8rem] md:text-5xl lg:text-6xl font-bold font-poppins tracking-tight text-white drop-shadow-[0_4px_4px_rgba(0,0,0,0.6)]">
+            <h2 className="inline-block text-[8rem] md:text-5xl lg:text-6xl font-bold font-poppins tracking-tight bg-[linear-gradient(to_right,#bf953f,#fcf6ba,#b38728,#fbf5b7,#aa771c)] bg-clip-text text-transparent drop-shadow-[0_4px_4px_rgba(0,0,0,0.8)]">
               Since 1999
             </h2>
           </div>
 
           <div id="moment-2" className="moment-2 absolute flex flex-col items-center text-center opacity-0 max-w-4xl z-20 w-full px-4">
-            <h2 className="text-[8rem] md:text-5xl lg:text-6xl font-bold font-poppins tracking-tight text-white drop-shadow-[0_4px_4px_rgba(0,0,0,0.6)]">
+            <h2 className="inline-block text-[8rem] md:text-5xl lg:text-6xl font-bold font-poppins tracking-tight bg-[linear-gradient(to_right,#bf953f,#fcf6ba,#b38728,#fbf5b7,#aa771c)] bg-clip-text text-transparent drop-shadow-[0_4px_4px_rgba(0,0,0,0.8)]">
               Grassroots to Glory
             </h2>
           </div>
 
           <div id="moment-3" className="moment-3 absolute flex flex-col items-center text-center opacity-0 max-w-4xl z-20 w-full px-4">
-            <h2 className="text-[8rem] md:text-5xl lg:text-6xl font-bold font-poppins tracking-tight text-white drop-shadow-[0_4px_4px_rgba(0,0,0,0.6)]">
+            <h2 className="inline-block text-[8rem] md:text-5xl lg:text-6xl font-bold font-poppins tracking-tight bg-[linear-gradient(to_right,#bf953f,#fcf6ba,#b38728,#fbf5b7,#aa771c)] bg-clip-text text-transparent drop-shadow-[0_4px_4px_rgba(0,0,0,0.8)]">
               The Spirit of the Game
             </h2>
           </div>
