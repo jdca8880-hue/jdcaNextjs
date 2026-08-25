@@ -52,7 +52,7 @@ export default async function Home() {
 
         <GallerySection images={gallery as any} />
         <StorySection />
-        <JdcaIntroSection aboutImages={siteSettings?.aboutImages as any} />
+        <JdcaIntroSection aboutImages={(siteSettings as any)?.aboutImages} />
       </div>
     </main>
   );
