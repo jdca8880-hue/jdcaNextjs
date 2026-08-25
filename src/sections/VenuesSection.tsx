@@ -20,7 +20,7 @@ export const VenuesSection: React.FC<VenuesSectionProps> = ({ venues = [] }) => 
       <div className="max-w-7xl mx-auto px-6">
         <div className="mb-12 text-center">
           <h2 className="text-sm font-bold tracking-[0.2em] uppercase text-[#DF301C] mb-4">Our Grounds</h2>
-          <h3 className="text-[6rem] md:text-5xl font-bold font-poppins text-slate-900 tracking-tight">Venues</h3>
+          <h3 className="text-5xl md:text-[6rem] font-bold font-poppins text-slate-900 tracking-tight">Venues</h3>
         </div>
         <div className="grid grid-cols-1 gap-8 md:gap-12">
           {venues.map((v, idx) => (

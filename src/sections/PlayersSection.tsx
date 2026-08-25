@@ -97,7 +97,7 @@ export const PlayersSection: React.FC<PlayersSectionProps> = ({ players = [] }) 
       <div className="max-w-7xl mx-auto px-6 relative z-10 flex flex-col items-center">
         <div className="mb-20 text-center">
           <h2 className="text-sm font-bold tracking-[0.2em] uppercase text-slate-500 mb-4">The Players</h2>
-          <h3 className="text-[6rem] md:text-6xl font-black font-poppins text-slate-900 tracking-tight">Featured Stars</h3>
+          <h3 className="text-5xl md:text-[6rem] font-black font-poppins text-slate-900 tracking-tight">Featured Stars</h3>
         </div>
 
         {/* 3D Coverflow Carousel Container */}

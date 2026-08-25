@@ -88,7 +88,7 @@ export const TournamentsSection: React.FC<TournamentsSectionProps> = ({ tourname
           <h2 className="text-sm font-bold tracking-[0.2em] uppercase text-[#DF301C] mb-4">
             Where Competition Builds Champions
           </h2>
-          <h3 className="text-[6rem] md:text-5xl font-black font-poppins text-slate-900 tracking-tight mb-6">
+          <h3 className="text-5xl md:text-[6rem] font-black font-poppins text-slate-900 tracking-tight mb-6">
             Cricket Across the Division
           </h3>
           <p className="text-lg text-slate-600 font-medium leading-relaxed">

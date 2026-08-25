@@ -91,7 +91,7 @@ export const StorySection: React.FC = () => {
 
       <div className="absolute top-16 left-8 md:left-24 z-40">
         <h2 className="text-sm font-bold tracking-[0.2em] uppercase text-slate-400 mb-2">Our Jurisdiction</h2>
-        <h3 className="text-[6rem] md:text-5xl font-black font-poppins text-white tracking-tight drop-shadow-xl shadow-black">Districts</h3>
+        <h3 className="text-5xl md:text-[6rem] font-black font-poppins text-white tracking-tight drop-shadow-xl shadow-black">Districts</h3>
       </div>
 
 

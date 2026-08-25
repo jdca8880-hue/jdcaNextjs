@@ -45,7 +45,7 @@ export const InformationSection: React.FC = () => {
             <h2 className="text-sm font-bold tracking-[0.2em] uppercase text-[#DF301C] mb-4">
               Resources & Info
             </h2>
-            <h3 className="text-[6rem] md:text-5xl font-black font-poppins tracking-tight mb-8">
+            <h3 className="text-4xl md:text-5xl lg:text-6xl font-black font-poppins tracking-tight mb-8">
               Important Information
             </h3>
             <p className="text-lg text-slate-600 leading-relaxed max-w-lg">

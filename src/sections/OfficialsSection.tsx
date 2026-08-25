@@ -60,7 +60,7 @@ export const OfficialsSection: React.FC<OfficialsSectionProps> = ({ officials: s
       <div className="max-w-7xl mx-auto px-6 relative z-10 flex flex-col h-[700px]">
         <div className="officials-header mb-16 text-center">
           <h2 className="text-sm font-bold tracking-[0.2em] uppercase text-[#DF301C] mb-4 drop-shadow-sm">The People Behind the Game</h2>
-          <h3 className="text-[6rem] md:text-6xl font-black font-poppins text-white tracking-tight">JDCA Management</h3>
+          <h3 className="text-5xl md:text-[6rem] font-black font-poppins text-white tracking-tight">JDCA Management</h3>
         </div>
 
         {/* Carousel Container */}

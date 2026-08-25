@@ -31,7 +31,7 @@ export const JdcaIntroSection: React.FC<JdcaIntroSectionProps> = ({ aboutImages 
             <h2 className="text-sm font-bold tracking-[0.2em] uppercase text-[#DF301C] mb-4">
               The Heart of Cricket
             </h2>
-            <h3 className="text-[6rem] md:text-5xl font-black font-poppins tracking-tight mb-8 leading-tight">
+            <h3 className="text-4xl md:text-5xl lg:text-6xl font-black font-poppins tracking-tight mb-8 leading-tight">
               Building Cricket Across the Jabalpur Region
             </h3>
             
