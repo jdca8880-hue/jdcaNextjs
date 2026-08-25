@@ -41,31 +41,31 @@ export const TournamentsSection: React.FC<TournamentsSectionProps> = ({ tourname
       name: 'Inter-District Cricket',
       description: 'Inter-district competitions bring together representative teams from across the division. Categories include Senior Men, Boys\' Age-Group, Senior Women, and Girls\' Age-Group.',
       tag: 'Representative',
-      imageUrl: "https://images.pexels.com/photos/34563722/pexels-photo-34563722.png"
+      imageUrl: "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=800&q=80"
     },
     {
       name: 'N. M. Patel Cricket Tournament',
       description: 'An inter-club \'A\' Grade multi-day cricket competition associated with the Jabalpur Division.',
       tag: 'Multi-Day',
-      imageUrl: "https://pixabay.com/images/download/anilsharma26-cricket-7874028_1920.jpg"
+      imageUrl: "https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=800&q=80"
     },
     {
       name: 'Division Cricket Tournament',
       description: 'A competitive divisional tournament for local teams.',
       tag: 'Divisional',
-      imageUrl: "https://pixabay.com/images/download/x-262180_1920.jpg"
+      imageUrl: "https://images.unsplash.com/photo-1593766827228-8737b4534aa6?w=800&q=80"
     },
     {
       name: 'Jabalpur Premier League',
       description: 'A local league providing another competitive platform for cricket in the region.',
       tag: 'League',
-      imageUrl: "https://pixabay.com/images/download/x-662956_1920.jpg"
+      imageUrl: "https://images.unsplash.com/photo-1593341646782-e0b495cff86d?w=800&q=80"
     },
     {
       name: 'Inter Block Cricket Tournament',
       description: 'A competition designed to expand participation and competitive opportunities across different parts of the division.',
       tag: 'Development',
-      imageUrl: "https://images.pexels.com/photos/34563722/pexels-photo-34563722.png"
+      imageUrl: "https://upload.wikimedia.org/wikipedia/commons/6/69/Muralitharan_bowling_to_Adam_Gilchrist.jpg"
     }
   ];
 
