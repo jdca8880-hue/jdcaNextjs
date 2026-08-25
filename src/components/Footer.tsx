@@ -15,8 +15,18 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ settings }) => {
   return (
-    <footer id="contact" className="w-full bg-slate-950 border-t border-white/10 text-slate-400 pt-20 pb-10">
-      <div className="max-w-7xl mx-auto px-6">
+    <footer id="contact" className="w-full bg-slate-950 border-t border-white/10 text-slate-400 pt-20 pb-10 relative mt-16">
+      {/* SVG Wave Divider */}
+      <div className="absolute top-0 left-0 w-full overflow-hidden leading-none z-30 pointer-events-none -translate-y-[99%]">
+        <svg viewBox="0 0 1000 100" preserveAspectRatio="none" className="relative block w-full h-[40px] md:h-[60px]">
+          <path 
+            d="M 0 50 Q 50 0 100 50 T 200 50 T 300 50 T 400 50 T 500 50 T 600 50 T 700 50 T 800 50 T 900 50 T 1000 50 L 1000 100 L 0 100 Z" 
+            className="fill-slate-950"
+          ></path>
+        </svg>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-6 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
           {/* Brand & Desc */}
           <div className="lg:col-span-2">
@@ -67,7 +77,6 @@ export const Footer: React.FC<FooterProps> = ({ settings }) => {
               <li><a href="#players" className="hover:text-[#DF301C] transition-colors">Players</a></li>
               <li><a href="#officials" className="hover:text-[#DF301C] transition-colors">Officials</a></li>
               <li><a href="#venues" className="hover:text-[#DF301C] transition-colors">Venues</a></li>
-              <li><a href="#news" className="hover:text-[#DF301C] transition-colors">News</a></li>
             </ul>
           </div>
 

@@ -67,7 +67,8 @@ export const GET_SITE_SETTINGS = defineQuery(`
     address,
     facebookUrl,
     twitterUrl,
-    instagramUrl
+    instagramUrl,
+    "aboutImages": aboutImages[].asset->url
   }
 `);
 

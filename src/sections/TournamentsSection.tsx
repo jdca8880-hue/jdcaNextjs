@@ -50,9 +50,9 @@ export const TournamentsSection: React.FC<TournamentsSectionProps> = ({ tourname
       imageUrl: "https://images.unsplash.com/photo-1531415074968-036ba1b575da?q=80&w=800&auto=format&fit=crop"
     },
     {
-      name: 'Late Raju Dubey T20',
-      description: 'A T20 tournament conducted within the Jabalpur divisional cricket structure.',
-      tag: 'T20',
+      name: 'Division Cricket Tournament',
+      description: 'A competitive divisional tournament for local teams.',
+      tag: 'Divisional',
       imageUrl: "https://images.unsplash.com/photo-1593341646782-e0b495cff86d?q=80&w=800&auto=format&fit=crop"
     },
     {
@@ -66,13 +66,7 @@ export const TournamentsSection: React.FC<TournamentsSectionProps> = ({ tourname
       description: 'A competition designed to expand participation and competitive opportunities across different parts of the division.',
       tag: 'Development',
       imageUrl: "https://images.unsplash.com/photo-1624194697486-5318fb442751?q=80&w=800&auto=format&fit=crop"
-    },
-    {
-      name: 'C. L. Bhati T20 Tournament',
-      description: 'A T20 competition forming part of the cricketing calendar associated with the Jabalpur Division.',
-      tag: 'T20',
-      imageUrl: "https://images.unsplash.com/photo-1587384474964-3a06ce1ce699?q=80&w=800&auto=format&fit=crop"
-    },
+    }
   ];
 
   const displayTournaments = sanityTournaments.length > 0 ? sanityTournaments : defaultTournaments;

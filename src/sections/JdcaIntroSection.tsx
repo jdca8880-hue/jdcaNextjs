@@ -3,14 +3,20 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-export const JdcaIntroSection: React.FC = () => {
-  const editorialImages = [
+interface JdcaIntroSectionProps {
+  aboutImages?: string[];
+}
+
+export const JdcaIntroSection: React.FC<JdcaIntroSectionProps> = ({ aboutImages = [] }) => {
+  const defaultImages = [
     'https://images.pexels.com/photos/3628912/pexels-photo-3628912.jpeg?auto=compress&cs=tinysrgb&w=800',
     'https://images.pexels.com/photos/3643039/pexels-photo-3643039.jpeg?auto=compress&cs=tinysrgb&w=800',
     'https://images.pexels.com/photos/11038234/pexels-photo-11038234.jpeg?auto=compress&cs=tinysrgb&w=800',
     'https://images.pexels.com/photos/2821215/pexels-photo-2821215.jpeg?auto=compress&cs=tinysrgb&w=800',
   ];
   
+  const editorialImages = aboutImages.length > 0 ? aboutImages : defaultImages;
+
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const handleNext = () => setCurrentIndex((prev) => (prev + 1) % editorialImages.length);
@@ -50,19 +56,6 @@ export const JdcaIntroSection: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-10 p-8 bg-white/40 backdrop-blur-md rounded-3xl border border-white/60 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
-              <h4 className="text-sm font-black text-slate-900 uppercase tracking-widest mb-5 flex items-center gap-2">
-                <svg className="w-5 h-5 text-[#DF301C]" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd"></path></svg>
-                Our Jurisdiction
-              </h4>
-              <div className="flex flex-wrap gap-3">
-                {['Jabalpur', 'Katni', 'Seoni', 'Chhindwara', 'Balaghat', 'Narsinghpur', 'Mandla', 'Dindori', 'Pandhurna'].map(district => (
-                  <span key={district} className="px-4 py-2 bg-white text-slate-800 font-bold rounded-full shadow-sm text-sm border border-slate-200 hover:border-[#DF301C] hover:text-[#DF301C] transition-colors cursor-default">
-                    {district}
-                  </span>
-                ))}
-              </div>
-            </div>
           </div>
           
           {/* Editorial Image Carousel */}

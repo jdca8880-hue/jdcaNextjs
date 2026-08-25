@@ -30,7 +30,6 @@ export const ProgressNav: React.FC = () => {
           { id: '#players', label: 'Players' },
           { id: '#officials', label: 'Officials' },
           { id: '#venues', label: 'Venues' },
-          { id: '#news', label: 'News' },
           { id: '#story', label: 'Story' },
           { id: '#cta', label: 'Contact' },
         ].map((marker, idx) => (

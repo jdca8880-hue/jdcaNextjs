@@ -114,6 +114,16 @@ export const OfficialsSection: React.FC<OfficialsSectionProps> = ({ officials: s
                 const isActive = idx === normalizedActive;
                 const opacity = isActive ? 1 : 0.4;
 
+                const cardColors = [
+                  'bg-amber-50',
+                  'bg-sky-50',
+                  'bg-emerald-50',
+                  'bg-rose-50',
+                  'bg-purple-50',
+                  'bg-indigo-50'
+                ];
+                const bgColor = cardColors[idx % cardColors.length];
+
                 const handleClick = () => {
                   if (isActive) return;
                   // Calculate shortest rotation path to the clicked card
@@ -128,29 +138,32 @@ export const OfficialsSection: React.FC<OfficialsSectionProps> = ({ officials: s
                   <div 
                     key={idx} 
                     onClick={handleClick}
-                    className={`absolute w-full max-w-[300px] bg-white p-4 rounded-2xl transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] shadow-2xl flex flex-col items-center group pointer-events-auto ${isActive ? 'cursor-default' : 'cursor-pointer hover:opacity-100'}`}
+                    className={`absolute w-full max-w-[300px] p-1.5 rounded-2xl overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] shadow-2xl flex flex-col items-center group pointer-events-auto bg-gradient-to-br from-[#FF9933] via-white to-[#138808] ${isActive ? 'cursor-default' : 'cursor-pointer hover:opacity-100'}`}
                     style={{
                       // Cards stay at a fixed place on the cylinder! No wrap-around jumps!
                       transform: `rotateY(${theta}deg) translateZ(${radius}px)`,
                       opacity,
                     }}
                   >
-                    <div className="absolute inset-0 bg-gradient-to-br from-slate-100 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl pointer-events-none" />
-                    
-                    {/* Large Photo taking up top half with thin border */}
-                    <div className="relative z-10 w-full aspect-square bg-slate-200 rounded-xl flex items-center justify-center shadow-sm overflow-hidden border border-slate-200 transition-colors">
-                      {off.imageUrl ? (
-                        <img src={off.imageUrl} alt={off.name} className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" draggable="false" />
-                      ) : (
-                        <span className="text-slate-400 font-bold tracking-widest text-[10px] uppercase">No Image</span>
-                      )}
-                    </div>
-                    
-                    <div className="flex flex-col items-center w-full pt-6 pb-2 space-y-3 relative z-10">
-                      <h4 className="text-xl font-black text-slate-900 text-center">{off.name}</h4>
-                      <div className="w-10 h-1 bg-[#DF301C] rounded-full group-hover:w-16 transition-all duration-500" />
-                      <p className="text-[11px] font-bold text-[#DF301C] uppercase tracking-widest text-center">{off.role}</p>
-                      {off.quote && <p className="text-[10px] font-medium text-slate-500 text-center italic tracking-wider line-clamp-2">"{off.quote}"</p>}
+                    {/* Inner Colored Card */}
+                    <div className={`w-full h-full ${bgColor} rounded-xl p-4 flex flex-col items-center relative z-10`}>
+                      <div className="absolute inset-0 bg-gradient-to-br from-white/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-xl pointer-events-none" />
+                      
+                      {/* Large Photo taking up top half with thin border */}
+                      <div className="relative z-10 w-full aspect-square bg-slate-200 rounded-lg flex items-center justify-center shadow-sm overflow-hidden border border-slate-200 transition-colors">
+                        {off.imageUrl ? (
+                          <img src={off.imageUrl} alt={off.name} className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" draggable="false" />
+                        ) : (
+                          <span className="text-slate-400 font-bold tracking-widest text-[10px] uppercase">No Image</span>
+                        )}
+                      </div>
+                      
+                      <div className="flex flex-col items-center w-full pt-6 pb-2 space-y-3 relative z-10">
+                        <h4 className="text-xl font-black text-slate-900 text-center">{off.name}</h4>
+                        <div className="w-10 h-1 bg-[#DF301C] rounded-full group-hover:w-16 transition-all duration-500" />
+                        <p className="text-[11px] font-bold text-[#DF301C] uppercase tracking-widest text-center">{off.role}</p>
+                        {off.quote && <p className="text-[10px] font-medium text-slate-600 text-center italic tracking-wider line-clamp-2">"{off.quote}"</p>}
+                      </div>
                     </div>
                   </div>
                 );

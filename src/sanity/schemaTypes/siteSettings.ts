@@ -36,5 +36,12 @@ export default defineType({
       title: 'Instagram URL',
       type: 'url',
     }),
+    defineField({
+      name: 'aboutImages',
+      title: 'About Section Images',
+      description: 'Images for the carousel in the About/Intro section. If empty, default stock photos will be used.',
+      type: 'array',
+      of: [{ type: 'image', options: { hotspot: true } }],
+    }),
   ],
 })
