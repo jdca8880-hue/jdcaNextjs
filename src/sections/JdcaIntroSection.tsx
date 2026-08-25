@@ -15,12 +15,26 @@ export const JdcaIntroSection: React.FC<JdcaIntroSectionProps> = ({ aboutImages 
     'https://images.pexels.com/photos/2821215/pexels-photo-2821215.jpeg?auto=compress&cs=tinysrgb&w=800',
   ];
   
-  const editorialImages = aboutImages.length > 0 ? aboutImages : defaultImages;
+  const safeAboutImages = Array.isArray(aboutImages) ? aboutImages : [];
+  const editorialImages = safeAboutImages.length > 0 ? safeAboutImages : defaultImages;
 
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  const handleNext = () => setCurrentIndex((prev) => (prev + 1) % editorialImages.length);
-  const handlePrev = () => setCurrentIndex((prev) => (prev - 1 + editorialImages.length) % editorialImages.length);
+  const handleNext = React.useCallback(() => {
+    setCurrentIndex((prev) => (prev + 1) % editorialImages.length);
+  }, [editorialImages.length]);
+
+  const handlePrev = React.useCallback(() => {
+    setCurrentIndex((prev) => (prev - 1 + editorialImages.length) % editorialImages.length);
+  }, [editorialImages.length]);
+
+  React.useEffect(() => {
+    if (editorialImages.length <= 1) return;
+    const timer = setInterval(() => {
+      handleNext();
+    }, 4000);
+    return () => clearInterval(timer);
+  }, [handleNext, editorialImages.length]);
 
   return (
     <section id="intro" className="relative w-full py-12 md:py-16 bg-transparent text-slate-900 border-b border-slate-200">
