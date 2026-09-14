@@ -1,20 +1,58 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { cn } from '@/utilities/cn';
 
 export const Navbar: React.FC = () => {
+  const [isVisible, setIsVisible] = useState(true);
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const lastScrollY = useRef(0);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      const currentScrollY = window.scrollY;
+
+      // Always show when near the very top
+      if (currentScrollY <= 20) {
+        setIsVisible(true);
+        setIsScrolled(false);
+        lastScrollY.current = currentScrollY;
+        return;
+      }
+
+      setIsScrolled(true);
+
+      // Keep visible if mobile navigation menu is open
+      if (mobileMenuOpen) {
+        setIsVisible(true);
+        lastScrollY.current = currentScrollY;
+        return;
+      }
+
+      // Avoid hiding on bottom rubber-banding
+      if (window.innerHeight + currentScrollY >= document.documentElement.scrollHeight - 10) {
+        return;
+      }
+
+      const diff = currentScrollY - lastScrollY.current;
+
+      // 10px threshold to prevent jitter
+      if (diff > 10) {
+        // Scrolling down -> hide navbar
+        setIsVisible(false);
+      } else if (diff < -10) {
+        // Scrolling up -> reveal navbar
+        setIsVisible(true);
+      }
+
+      lastScrollY.current = currentScrollY;
     };
+
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [mobileMenuOpen]);
 
   const navLinks = [
     { name: 'Home', href: '#' },
@@ -26,10 +64,13 @@ export const Navbar: React.FC = () => {
     <>
       <header 
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b",
+          "fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out border-b",
+          isVisible 
+            ? "translate-y-0 opacity-100 pointer-events-auto" 
+            : "-translate-y-full opacity-0 pointer-events-none",
           isScrolled 
-            ? "bg-slate-950/95 backdrop-blur-md border-white/10 py-5 shadow-lg" 
-            : "bg-slate-900/80 backdrop-blur-sm border-white/5 py-8 shadow-md"
+            ? "bg-slate-950/95 backdrop-blur-md border-white/10 py-4 md:py-5 shadow-lg" 
+            : "bg-slate-900/80 backdrop-blur-sm border-white/5 py-6 md:py-8 shadow-md"
         )}
       >
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
